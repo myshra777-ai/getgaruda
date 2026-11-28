@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Garuda</title>
 <meta name="description" content="AI writes the change. Garuda checks what it touches: every AI-written change is checked against your system and your team's rules, before and after the edit, on your machine, with proof of what was checked. Free and open source.">
-<meta name="theme-color" content="#0F141B">
+<meta name="theme-color" content="#F7F6F2">
 <link rel="icon" href="img/favicon.png">
 <meta property="og:title" content="Garuda: AI writes the change. Garuda checks what it touches.">
 <meta property="og:description" content="Checks every AI-written change against your own rules, before and after the edit. Runs on your machine. Free and open source.">
@@ -14,14 +14,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Layout: a dark "instrument" hero that plays one real change end to end, then quiet light sections that answer the questions. */
+/* Layout: a quiet, light page in the dashboard's palette: warm paper, near-black ink, pale beige highlights. Red and green appear only as BLOCK and ALLOW. */
 :root{
-  --night:#0F141B; --night-2:#151C26; --night-3:#1C2532; --wire:#2B3646; --wire-2:#3A4759;
-  --on-night:#E8ECF2; --on-night-2:#A3AEBC; --on-night-3:#7C8898;
-  --paper:#F3F5F3; --surface:#FFFFFF; --ink:#121820; --text-2:#46505C; --muted:#6B7480; --line:#DCE0E2;
-  --lime:#D5E66A; --lime-ink:#4A5410; --lime-soft:#F1F6D2;
-  --block:#F07B66; --block-soft:rgba(240,123,102,.14);
-  --allow:#7FD1AE; --allow-soft:rgba(127,209,174,.14);
+  --night:#F7F6F2; --night-2:#FFFFFF; --night-3:#F2F0EA; --wire:#E6E3DC; --wire-2:#D6D2C8;
+  --on-night:#141517; --on-night-2:#45484F; --on-night-3:#6B6E75;
+  --paper:#F7F6F2; --surface:#FFFFFF; --ink:#141517; --text-2:#45484F; --muted:#686B73; --line:#E6E3DC;
+  --lime:#A8875B; --lime-ink:#5B4630; --lime-soft:#F1EBE0;
+  --block:#B5473A; --block-soft:rgba(181,71,58,.08);
+  --allow:#2F7D5B; --allow-soft:rgba(47,125,91,.08);
   --display:'Space Grotesk','Segoe UI',system-ui,sans-serif;
   --sans:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -42,22 +42,22 @@ code{font-family:var(--mono);font-size:.9em}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
-.btn.lime{background:var(--lime);color:#11160A}
-.btn.lime:hover{background:#E2F07F}
+.btn.lime{background:var(--ink);color:#fff}
+.btn.lime:hover{background:#2C2E33}
 .btn.ghost{border-color:var(--wire-2);color:var(--on-night);background:transparent}
-.btn.ghost:hover{border-color:var(--on-night-2)}
+.btn.ghost:hover{border-color:var(--ink)}
 .btn.ink{background:var(--ink);color:#fff}
-.btn.ink:hover{background:#2A323D}
-.btn.line{border-color:#C5CBD0;color:var(--ink);background:transparent}
+.btn.ink:hover{background:#2C2E33}
+.btn.line{border-color:var(--wire-2);color:var(--ink);background:transparent}
 .btn.line:hover{border-color:var(--ink)}
 .btn.sm{min-height:38px;padding:0 15px;font-size:14px}
 
 /* nav */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(15,20,27,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--wire)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(247,246,242,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--wire)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--night)}
 .nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--on-night);text-decoration:none;font:600 18px var(--display);letter-spacing:-.01em}
-.brand img{width:28px;height:auto;filter:invert(1) brightness(1.4)}
+.brand img{width:28px;height:auto}
 .nav-links{display:flex;gap:24px;margin-left:12px}
 .nav-links a{color:var(--on-night-2);text-decoration:none;font-size:14.5px}
 .nav-links a:hover{color:var(--on-night)}
@@ -77,13 +77,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .works span.t{border:1px solid var(--wire-2);border-radius:999px;padding:4px 12px;color:var(--on-night-2)}
 
 /* the trace instrument */
-.trace{background:linear-gradient(180deg,var(--night-2),#121821);border:1px solid var(--wire);border-radius:18px;box-shadow:0 30px 80px -40px rgba(0,0,0,.8);overflow:hidden}
+.trace{background:var(--surface);border:1px solid var(--wire);border-radius:18px;box-shadow:0 24px 60px -44px rgba(20,21,23,.35);overflow:hidden}
 .trace-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--wire);font:500 13px var(--mono);color:var(--on-night-3)}
 .trace-top .file{color:var(--on-night-2)}
 .verdict{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;font:600 12.5px var(--mono);letter-spacing:.02em;border:1px solid var(--wire-2);color:var(--on-night-2);transition:all .4s var(--ease)}
 .verdict i{width:7px;height:7px;border-radius:50%;background:currentColor}
-.trace[data-step="2"] .verdict{color:var(--block);border-color:rgba(240,123,102,.5);background:var(--block-soft)}
-.trace[data-step="3"] .verdict,.trace[data-step="4"] .verdict{color:var(--allow);border-color:rgba(127,209,174,.5);background:var(--allow-soft)}
+.trace[data-step="2"] .verdict{color:var(--block);border-color:rgba(181,71,58,.45);background:var(--block-soft)}
+.trace[data-step="3"] .verdict,.trace[data-step="4"] .verdict{color:var(--allow);border-color:rgba(47,125,91,.45);background:var(--allow-soft)}
 .trace svg{display:block;width:100%;height:auto}
 .trace .node rect{fill:var(--night-3);stroke:var(--wire-2);stroke-width:1.2;transition:stroke .45s var(--ease),fill .45s var(--ease)}
 .trace .node .k{fill:var(--on-night-3);font:500 11px var(--mono);letter-spacing:.04em}
@@ -99,8 +99,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .trace[data-step="1"] .caller .edge,.trace[data-step="2"] .caller .edge,.trace[data-step="3"] .caller .edge,.trace[data-step="4"] .caller .edge{stroke:var(--lime)}
 .trace[data-step="1"] .caller .flow,.trace[data-step="2"] .caller .flow,.trace[data-step="3"] .caller .flow,.trace[data-step="4"] .caller .flow{opacity:.9}
 .trace[data-step="1"] .n-handler rect{stroke:var(--lime)}
-.trace[data-step="2"] .n-handler rect,.trace[data-step="2"] .n-db rect{stroke:var(--block);fill:#2A1E21}
-.trace[data-step="3"] .n-handler rect,.trace[data-step="4"] .n-handler rect,.trace[data-step="3"] .n-repo rect,.trace[data-step="4"] .n-repo rect{stroke:var(--allow);fill:#18292A}
+.trace[data-step="2"] .n-handler rect,.trace[data-step="2"] .n-db rect{stroke:var(--block);fill:#FBEDEA}
+.trace[data-step="3"] .n-handler rect,.trace[data-step="4"] .n-handler rect,.trace[data-step="3"] .n-repo rect,.trace[data-step="4"] .n-repo rect{stroke:var(--allow);fill:#EAF4EE}
 .trace[data-step="3"] .e-repo,.trace[data-step="4"] .e-repo{stroke:var(--allow)}
 .trace .e-direct{stroke:var(--block);stroke-dasharray:6 6}
 .trace[data-step="2"] .e-direct{animation:dash 1.2s linear infinite}
@@ -115,7 +115,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .steps li:last-child button{border-right:0}
 .steps button b{display:block;font:600 14px var(--sans);color:var(--on-night-2);margin-bottom:3px}
 .steps button span{font-size:13px;line-height:1.45}
-.steps button[aria-current="step"]{background:rgba(213,230,106,.07);color:var(--on-night-2)}
+.steps button[aria-current="step"]{background:var(--lime-soft);color:var(--on-night-2)}
 .steps button[aria-current="step"] b{color:var(--lime)}
 .steps button:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
 .trace-note{padding:10px 18px 14px;font-size:12.5px;color:var(--on-night-3);border-top:1px solid var(--wire)}
@@ -126,7 +126,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ribbon .say{font:600 20px/1.3 var(--display);letter-spacing:-.01em}
 .ribbon .say span{color:var(--on-night-2);font-weight:500}
 .ribbon .item{border-left:1px solid var(--wire-2);padding-left:18px}
-.ribbon .item b{display:block;font:600 16px var(--sans);color:var(--lime)}
+.ribbon .item b{display:block;font:600 16px var(--sans);color:var(--ink)}
 .ribbon .item span{font-size:14px;color:var(--on-night-2)}
 
 /* sections */
@@ -137,12 +137,12 @@ section{padding-block:96px}
 
 /* story */
 .story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:start}
-.diffcard{background:var(--night);color:var(--on-night);border-radius:16px;overflow:hidden;border:1px solid #1E2733}
+.diffcard{background:var(--night);color:var(--on-night);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
 .diffcard .bar{display:flex;justify-content:space-between;gap:12px;padding:13px 18px;border-bottom:1px solid var(--wire);font:500 13px var(--mono);color:var(--on-night-3)}
 .diff{margin:0;padding:18px 0;font:400 14px/1.9 var(--mono);overflow-x:auto}
 .diff span{display:block;padding:0 18px;white-space:pre}
-.diff .del{background:rgba(240,123,102,.13);color:#F6A595;border-left:3px solid var(--block)}
-.diff .add{background:rgba(127,209,174,.12);color:#A8E2C8;border-left:3px solid var(--allow)}
+.diff .del{background:#FBEDEA;color:#8E3328;border-left:3px solid var(--block)}
+.diff .add{background:#EAF4EE;color:#245F45;border-left:3px solid var(--allow)}
 .diff .c{color:var(--on-night-3)}
 .verdicts{display:grid;gap:14px}
 .vcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
@@ -164,7 +164,7 @@ section{padding-block:96px}
 .cmp td{color:var(--text-2)}
 .cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
 .cmp .g{background:var(--lime-soft);color:var(--lime-ink);font-weight:500}
-.cmp thead .g{background:var(--lime);color:#11160A}
+.cmp thead .g{background:var(--lime-soft);color:var(--ink)}
 .small{font-size:14px;color:var(--muted)}
 
 /* privacy */
@@ -230,7 +230,7 @@ section{padding-block:96px}
 .faq .a code{background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:var(--ink)}
 
 /* closing */
-.closing{background:var(--night);color:var(--on-night);padding-block:88px}
+.closing{background:#EFEBE3;color:var(--ink);padding-block:88px;border-top:1px solid var(--line)}
 .closing .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:end}
 .closing p{margin-top:16px;color:var(--on-night-2);font-size:18px;max-width:34em}
 .closing .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
@@ -239,7 +239,7 @@ section{padding-block:96px}
 .reach .btn.sm{min-height:34px}
 .closing .small{color:var(--on-night-3);margin-top:8px}
 
-footer{background:var(--night);color:var(--on-night-3);border-top:1px solid var(--wire);padding-block:30px;font-size:14px}
+footer{background:#EFEBE3;color:var(--muted);border-top:1px solid var(--line);padding-block:30px;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
 footer a{color:var(--on-night-2);text-decoration:none}
 footer a:hover{color:var(--on-night)}
@@ -316,15 +316,15 @@ footer .sp{flex:1}
         <!-- callers -> handler -->
         <g class="caller">
           <path class="edge" d="M178 58 C 220 58, 220 160, 252 168"/>
-          <path class="flow" stroke="#D5E66A" d="M178 58 C 220 58, 220 160, 252 168"/>
+          <path class="flow" stroke="#A8875B" d="M178 58 C 220 58, 220 160, 252 168"/>
           <path class="edge" d="M178 180 L 252 180"/>
-          <path class="flow" stroke="#D5E66A" d="M178 180 L 252 180"/>
+          <path class="flow" stroke="#A8875B" d="M178 180 L 252 180"/>
           <path class="edge" d="M178 302 C 220 302, 220 200, 252 192"/>
-          <path class="flow" stroke="#D5E66A" d="M178 302 C 220 302, 220 200, 252 192"/>
+          <path class="flow" stroke="#A8875B" d="M178 302 C 220 302, 220 200, 252 192"/>
         </g>
         <!-- handler -> repository (approved) -->
         <path class="edge e-repo" d="M412 168 C 432 168, 432 96, 452 92"/>
-        <path class="flow f-repo" stroke="#7FD1AE" d="M412 168 C 432 168, 432 96, 452 92"/>
+        <path class="flow f-repo" stroke="#2F7D5B" d="M412 168 C 432 168, 432 96, 452 92"/>
         <!-- repository -> database -->
         <path class="edge" d="M542 118 L 542 242"/>
         <!-- handler -> database (violation) -->
@@ -338,15 +338,15 @@ footer .sp{flex:1}
         <g class="node n-db"><rect x="452" y="242" width="180" height="52" rx="10"/><text class="k" x="468" y="263">STORAGE</text><text class="n" x="468" y="283">Database</text></g>
 
         <!-- step 1: context chip -->
-        <g class="v-1"><rect x="240" y="104" width="184" height="30" rx="8" fill="rgba(213,230,106,.12)" stroke="#D5E66A" stroke-opacity=".55"/><text class="lbl" x="252" y="124" fill="#D5E66A">3 callers &middot; tier HIGH</text></g>
+        <g class="v-1"><rect x="240" y="104" width="184" height="30" rx="8" fill="rgba(168,135,91,.12)" stroke="#A8875B" stroke-opacity=".55"/><text class="lbl" x="252" y="124" fill="#A8875B">3 callers &middot; tier HIGH</text></g>
         <!-- rule label (always faint, strong at step 2) -->
-        <g class="v-1"><text class="lbl" x="238" y="250" fill="#7C8898">Rule: payment code uses</text><text class="lbl" x="238" y="266" fill="#7C8898">the repository, never SQL</text></g>
+        <g class="v-1"><text class="lbl" x="238" y="250" fill="#6B6E75">Rule: payment code uses</text><text class="lbl" x="238" y="266" fill="#6B6E75">the repository, never SQL</text></g>
         <!-- step 2: block -->
-        <g class="v-2"><rect x="236" y="282" width="208" height="46" rx="8" fill="rgba(240,123,102,.14)" stroke="#F07B66" stroke-opacity=".6"/><text class="lbl" x="248" y="301" fill="#F07B66">BLOCK &middot; direct SQL</text><text class="lbl" x="248" y="318" fill="#F6A595">fix: use h.repo.RecordCharge</text></g>
+        <g class="v-2"><rect x="236" y="282" width="208" height="46" rx="8" fill="rgba(181,71,58,.08)" stroke="#B5473A" stroke-opacity=".6"/><text class="lbl" x="248" y="301" fill="#B5473A">BLOCK &middot; direct SQL</text><text class="lbl" x="248" y="318" fill="#8E3328">fix: use h.repo.RecordCharge</text></g>
         <!-- step 3: allow -->
-        <g class="v-3"><rect x="236" y="282" width="208" height="46" rx="8" fill="rgba(127,209,174,.14)" stroke="#7FD1AE" stroke-opacity=".6"/><text class="lbl" x="248" y="301" fill="#7FD1AE">ALLOW &middot; re-checked</text><text class="lbl" x="248" y="318" fill="#A8E2C8">0 new violations</text></g>
+        <g class="v-3"><rect x="236" y="282" width="208" height="46" rx="8" fill="rgba(47,125,91,.08)" stroke="#2F7D5B" stroke-opacity=".6"/><text class="lbl" x="248" y="301" fill="#2F7D5B">ALLOW &middot; re-checked</text><text class="lbl" x="248" y="318" fill="#245F45">0 new violations</text></g>
         <!-- step 4: receipt -->
-        <g class="v-4"><rect x="452" y="302" width="180" height="44" rx="8" fill="rgba(213,230,106,.12)" stroke="#D5E66A" stroke-opacity=".55"/><text class="lbl" x="464" y="320" fill="#D5E66A">Receipt sealed</text><text class="lbl" x="464" y="336" fill="#A3AEBC">f7d109f6&hellip;2559</text></g>
+        <g class="v-4"><rect x="452" y="302" width="180" height="44" rx="8" fill="rgba(168,135,91,.12)" stroke="#A8875B" stroke-opacity=".55"/><text class="lbl" x="464" y="320" fill="#A8875B">Receipt sealed</text><text class="lbl" x="464" y="336" fill="#45484F">f7d109f6&hellip;2559</text></g>
       </svg>
       <ol class="steps" aria-label="Steps">
         <li><button type="button" data-go="1"><b>1. Before</b><span>Shows what depends on it and which rules apply</span></button></li>
