@@ -190,6 +190,34 @@ section{padding-block:96px}
 .assist b{color:var(--ink);font-weight:600}
 .assist code{background:var(--paper);padding:1px 6px;border-radius:5px;color:var(--ink)}
 
+/* teams */
+.teams{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:start}
+.teams .head{margin-bottom:28px}
+.badge{display:inline-block;font:600 12.5px var(--mono);letter-spacing:.02em;color:var(--lime-ink);background:var(--lime-soft);border-radius:999px;padding:4px 11px;margin-bottom:14px}
+.points{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.points li{border-left:3px solid var(--lime);padding:2px 0 2px 16px}
+.points h3{font-size:17px}
+.points p{margin-top:3px;color:var(--text-2);font-size:15.5px}
+.teams .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.brief{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px -40px rgba(18,24,32,.45)}
+.brief-top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font:600 14.5px var(--sans)}
+.brief-top .ok{width:18px;height:18px;border-radius:50%;background:#2DA44E;display:inline-grid;place-items:center;color:#fff;font-size:12px;flex:none}
+.brief-top .t{color:var(--muted);font-weight:400;font-size:13.5px;margin-left:auto}
+.brief-body{padding:4px 18px 16px}
+.brief h4{font:600 15px var(--display);margin:16px 0 8px}
+.brief p{color:var(--text-2);font-size:14.5px}
+.brief code{font:500 13px var(--mono);background:var(--paper);border-radius:5px;padding:1px 6px;color:var(--ink)}
+.brief table{width:100%;border-collapse:collapse;font-size:13.5px}
+.brief th,.brief td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+.brief th{color:var(--muted);font-weight:500}
+.sev{font:600 12px var(--mono);border-radius:6px;padding:2px 7px}
+.sev.high{background:#FBE7E2;color:#A23F2C}
+.sev.low{background:var(--paper);color:var(--text-2)}
+.brief-foot{border-top:1px solid var(--line);padding:11px 18px;font-size:13px;color:var(--muted)}
+.mention{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px;color:var(--text-2)}
+.mention b{color:var(--ink)}
+.mention .who{font:600 13px var(--mono);color:#0969DA}
+
 /* faq */
 .faq{max-width:840px}
 .faq details{border-top:1px solid var(--line)}
@@ -219,7 +247,7 @@ footer .sp{flex:1}
 
 @media (max-width:980px){
   .nav-links{display:none}
-  .hero .wrap,.story,.priv,.start,.closing .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap,.story,.priv,.teams,.start,.closing .wrap{grid-template-columns:minmax(0,1fr)}
   .hero .wrap{gap:40px}
   .ribbon .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}
   .ribbon .say{grid-column:1/-1}
@@ -237,6 +265,7 @@ footer .sp{flex:1}
   .facts{grid-template-columns:minmax(0,1fr)}
   .faq summary{font-size:16.5px}
   .trace-top .file{display:none}
+  .brief-top .t{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -253,6 +282,7 @@ footer .sp{flex:1}
       <a href="#example">See a change</a>
       <a href="#why">Why Garuda</a>
       <a href="#privacy">Privacy</a>
+      <a href="#teams">For teams</a>
       <a href="#start">Get started</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -397,7 +427,53 @@ footer .sp{flex:1}
   </div>
 </section>
 
-<section id="start" class="alt">
+<section id="teams" class="alt">
+  <div class="wrap teams">
+    <div>
+      <div class="head">
+        <span class="badge">Garuda Teams &middot; early access</span>
+        <h2>Every pull request tells the right team what it can break.</h2>
+        <p class="lead">Install the GitHub App, merge one setup pull request, and every change gets a brief: what it can affect, who owns that code, which of your rules it touches, and how much of it was checked.</p>
+      </div>
+      <ul class="points">
+        <li><h3>The teams it affects hear about it</h3><p>Garuda reads your CODEOWNERS file and tags the teams whose code a change can break, even when they did not touch a single file.</p></li>
+        <li><h3>Honest results</h3><p>A green check means the whole change was analysed. If part of it could not be checked, the brief says so instead of passing quietly.</p></li>
+        <li><h3>Your code never leaves your CI</h3><p>Garuda runs inside your own GitHub Actions. Only names, paths and results reach us, and every field sent is listed in the workflow file you merge. No secrets to set up.</p></li>
+        <li><h3>One click to connect a repository</h3><p>Pick repositories on GitHub's own install screen. Garuda opens the setup pull request for you.</p></li>
+      </ul>
+      <div class="ctas">
+        <a class="btn ink js-call" href="mailto:contact@getgaruda.in?subject=Garuda%20Teams%20design%20partner&body=Company%3A%0D%0AHow%20many%20repositories%20and%20engineers%3A%0D%0AWhich%20AI%20coding%20tools%20you%20use%3A%0D%0AWhat%20you%20would%20want%20Garuda%20Teams%20to%20catch%3A%0D%0A">Become a design partner</a>
+        <a class="btn line" href="#talk">Book a demo</a>
+      </div>
+      <p class="small" style="margin-top:14px">Design partners get Garuda Teams free during early access and shape what it does next.</p>
+    </div>
+    <div>
+      <div class="brief" role="img" aria-label="Example change brief on a pull request">
+        <div class="brief-top"><span class="ok" aria-hidden="true">&#10003;</span>Garuda Teams: change brief<span class="t">fully analysed</span></div>
+        <div class="brief-body">
+          <h4>Who this affects</h4>
+          <p>This change can affect code owned by <code>@acme/ledger</code>, who own none of the changed files.</p>
+          <h4>What it can affect</h4>
+          <table>
+            <thead><tr><th>Severity</th><th>Entity</th><th>Owner</th></tr></thead>
+            <tbody>
+              <tr><td><span class="sev high">HIGH</span></td><td><code>ledger.Post</code></td><td><code>@acme/ledger</code></td></tr>
+              <tr><td><span class="sev low">LOW</span></td><td><code>notify.Send</code></td><td><code>@acme/platform</code></td></tr>
+            </tbody>
+          </table>
+          <h4>Your rules</h4>
+          <p>4 rules checked. 0 new violations.</p>
+          <p style="margin-top:6px">Coverage: <b>complete</b>, 3 of 3 changed files analysed.</p>
+        </div>
+        <div class="brief-foot">Built from metadata your CI sent. No source code left your CI.</div>
+      </div>
+      <div class="mention"><span class="who">@acme/ledger</span> &mdash; this change can affect <b>ledger.Post</b> in code you own. Full brief in the checks.</div>
+      <p class="small" style="margin-top:10px">An illustration with a made-up company. On your repositories, Garuda uses your own code, rules and CODEOWNERS.</p>
+    </div>
+  </div>
+</section>
+
+<section id="start">
   <div class="wrap">
     <div class="head">
       <h2>Get started in minutes.</h2>
@@ -434,7 +510,7 @@ garuda check . --diff HEAD  <span class="dim"># checks what you just changed</sp
   </div>
 </section>
 
-<section id="faq">
+<section id="faq" class="alt">
   <div class="wrap">
     <div class="head"><h2>Questions people ask</h2></div>
     <div class="faq">
@@ -442,10 +518,10 @@ garuda check . --diff HEAD  <span class="dim"># checks what you just changed</sp
       <details><summary>Why not just ask my AI assistant to check its own code?</summary><div class="a"><p>Then the model is grading its own work. It can skip a rule, invent one or change its answer on the next run, and it leaves no record. Garuda's checks are deterministic and run outside the assistant, so the same change always gets the same verdict.</p></div></details>
       <details><summary>How does Garuda learn our rules?</summary><div class="a"><p>It reads your code and your design documents and decision records, and drafts a rulebook with <code>garuda rulebook generate</code>. A person on your team reviews and approves it before anything is enforced. Starter templates cover common cases such as payment code and layered architecture.</p></div></details>
       <details><summary>What if we change our architecture on purpose?</summary><div class="a"><p>The rules are yours. Update the rule in the same pull request as the code, and have someone on your team approve it, so the reason for the change is on record.</p></div></details>
-      <details><summary>Does my code leave my machine?</summary><div class="a"><p>No. Garuda runs locally, there are no Garuda servers, and telemetry is off unless you switch it on and send it to an address of your own. Slack or Teams alerts and the pull request check run only if you set them up.</p></div></details>
+      <details><summary>Does my code leave my machine?</summary><div class="a"><p>With the free engine, no. It runs locally, there are no Garuda servers, and telemetry is off unless you switch it on and send it to an address of your own. With Garuda Teams, the analysis runs in your own GitHub Actions and only metadata reaches us: names, file paths and results, never file contents. Every field sent is listed in the workflow file you merge.</p></div></details>
       <details><summary>Which languages and assistants does it support?</summary><div class="a"><p>Go is analysed with the compiler's own type checker. Python, TypeScript and Java are supported in beta. It works with Claude Code, Cursor, Codex and any assistant that speaks MCP, on macOS, Linux and Windows.</p></div></details>
       <details><summary>Does it replace code review?</summary><div class="a"><p>No. It tells reviewers where to look, stops changes that break a known rule, and leaves business decisions to people.</p></div></details>
-      <details><summary>Is it free? What will be paid?</summary><div class="a"><p>The Garuda engine is free and open source under Apache-2.0, and stays that way. Garuda Teams, for organisations working across many repositories, is in development. Early teams can join a free pilot.</p></div></details>
+      <details><summary>Is it free? What will be paid?</summary><div class="a"><p>The Garuda engine is free and open source under Apache-2.0, and stays that way. Garuda Teams, the GitHub App that briefs and alerts the right teams on every pull request, is in early access. Early teams join free as design partners.</p></div></details>
       <details><summary>What doesn't Garuda do?</summary><div class="a"><p>It is not a cage: an assistant can ignore advice and local hooks can be switched off, which is why the required pull request check matters. Static analysis cannot see every runtime behaviour. A receipt proves a record was not changed afterwards, not that the analysis was complete.</p></div></details>
       <details><summary>Can you help us set it up?</summary><div class="a"><p>Yes. We run pilots on one repository, architecture audits, and custom rule packs for domains such as payments and data pipelines. Book a demo and tell us what you need.</p></div></details>
     </div>
