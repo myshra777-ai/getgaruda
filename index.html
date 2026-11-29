@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Garuda</title>
-<meta name="description" content="AI writes the change. Garuda checks what it touches: every AI-written change is checked against your system and your team's rules, before and after the edit, on your machine, with proof of what was checked. Free and open source.">
+<meta name="description" content="AI writes the change. Garuda checks what it touches: every AI-written change is checked against your system and your team's rules, before and after the edit, on your machine, with proof of what was checked. Tested on 12.8 million lines of open-source code. Free and open source.">
 <meta name="theme-color" content="#F7F6F2">
 <link rel="icon" href="img/favicon.png">
 <meta property="og:title" content="Garuda: AI writes the change. Garuda checks what it touches.">
@@ -245,12 +245,40 @@ footer a{color:var(--on-night-2);text-decoration:none}
 footer a:hover{color:var(--on-night)}
 footer .sp{flex:1}
 
+/* proof */
+.proof .head{max-width:760px}
+.stats{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.stats li{padding:22px 22px 20px;border-right:1px solid var(--line)}
+.stats li:last-child{border-right:0}
+.stats b{display:block;font:700 clamp(30px,3.4vw,42px)/1.05 var(--display);letter-spacing:-.03em;color:var(--ink)}
+.stats span{display:block;margin-top:8px;font-size:14.5px;line-height:1.45;color:var(--text-2)}
+.proof-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:start}
+.shot{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px -44px rgba(20,21,23,.35)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:12px 18px 14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.found{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.found li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.found .who{font:500 12.5px var(--mono);color:var(--muted)}
+.found p{margin-top:4px;font-size:15.5px;color:var(--text-2)}
+.found p b{color:var(--ink);font-weight:600}
+.effort{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.effort div{border-left:3px solid var(--lime);padding:2px 0 2px 16px}
+.effort b{display:block;font:600 17px var(--display)}
+.effort span{font-size:15px;color:var(--text-2)}
+.proof .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:32px}
+.proof-hint{display:inline-block;margin-top:18px;font-size:14.5px;color:var(--on-night-2);text-decoration:none;border-bottom:1px solid var(--wire-2)}
+.proof-hint:hover{color:var(--ink);border-color:var(--ink)}
+
 @media (max-width:980px){
   .nav-links{display:none}
   .hero .wrap,.story,.priv,.teams,.start,.closing .wrap{grid-template-columns:minmax(0,1fr)}
   .hero .wrap{gap:40px}
   .ribbon .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}
   .ribbon .say{grid-column:1/-1}
+  .proof-grid{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats li:nth-child(2){border-right:0}
+  .stats li:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .closing .ctas{justify-content:flex-start}
 }
 @media (max-width:620px){
@@ -263,6 +291,9 @@ footer .sp{flex:1}
   .ribbon .wrap{grid-template-columns:minmax(0,1fr)}
   .ribbon .item{border-left:0;padding-left:0;border-top:1px solid var(--wire-2);padding-top:12px}
   .facts{grid-template-columns:minmax(0,1fr)}
+  .effort{grid-template-columns:minmax(0,1fr)}
+  .stats b{font-size:27px}
+  .stats li{padding:18px 16px}
   .faq summary{font-size:16.5px}
   .trace-top .file{display:none}
   .brief-top .t{display:none}
@@ -279,6 +310,7 @@ footer .sp{flex:1}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Garuda home"><img src="img/mark.png" alt="" width="28" height="20">Garuda</a>
     <nav class="nav-links" aria-label="Sections">
+      <a href="#proof">Proof</a>
       <a href="#example">See a change</a>
       <a href="#why">Why Garuda</a>
       <a href="#privacy">Privacy</a>
@@ -304,6 +336,7 @@ footer .sp{flex:1}
         <a class="btn ghost" href="#start">Try it free</a>
       </div>
       <div class="works">Works with <span class="t">Claude Code</span><span class="t">Cursor</span><span class="t">Codex</span><span class="t">Any MCP client</span></div>
+      <a class="proof-hint" href="#proof">See it tested on 12.8 million lines of open-source code</a>
     </div>
 
     <figure class="trace" id="trace" data-step="1" style="margin:0" aria-label="An example change checked by Garuda in four steps">
@@ -367,6 +400,42 @@ footer .sp{flex:1}
     <div class="item"><b>On your machine</b><span>your code never leaves it</span></div>
   </div>
 </div>
+
+<section id="proof" class="proof alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>Tested on 12.8 million lines of real code.</h2>
+      <p class="lead">We pointed Garuda at 11 production open-source codebases in Go, Python and TypeScript: two financial ledgers, a payments platform, a billing platform, two commerce platforms, a healthcare platform, a BI tool, two workflow engines and a data-loading library. No configuration, no help from the maintainers, one laptop.</p>
+    </div>
+    <ul class="stats">
+      <li><b>11 min 32 s</b><span>to map all 11 codebases on an Intel i3 with 8 GB of RAM</span></li>
+      <li><b>939,301</b><span>calls and type uses linked between 351,242 functions and types</span></li>
+      <li><b>290</b><span>team docs read (AGENTS.md, CLAUDE.md, ADRs, agent skills) and checked against the code</span></li>
+      <li><b>Up to 278&times;</b><span>less text for an AI agent to read before it edits a heavily used function</span></li>
+    </ul>
+    <div class="proof-grid">
+      <figure class="shot">
+        <img src="img/proof-hub.jpg" alt="Garuda's risk leaderboard for a billing platform: the most-used symbols ranked by direct callers and reach within three steps" width="1600" height="1085" loading="lazy">
+        <figcaption>Garuda's risk leaderboard on one of the audited codebases. Its top symbol has 781 direct callers and reaches 14,723 within three steps.</figcaption>
+      </figure>
+      <ul class="found">
+        <li><span class="who">Payments platform &middot; Python</span><p>Its own guide says <b>&ldquo;Never call <code>session.commit()</code>&rdquo;</b>. Garuda found 61 functions that do, each with file and line.</p></li>
+        <li><span class="who">Billing platform &middot; Go</span><p>Three of its AGENTS.md rules are <b>broken in 60 production functions</b>. A fourth rule was checked and holds.</p></li>
+        <li><span class="who">Commerce platform &middot; Python</span><p>Domain code imports the API layer <b>78 times in 56 files</b>, against the team's written layering rule.</p></li>
+        <li><span class="who">BI tool &middot; TypeScript</span><p>One hook is called by <b>917 functions</b>. An agent needs about 273,000 tokens to find them by reading; Garuda's brief is about 2,500.</p></li>
+      </ul>
+    </div>
+    <div class="effort">
+      <div><b>About 6,400 engineer-hours</b><span>to map the same code by hand: 37 weeks for a team of five</span></div>
+      <div><b>11.5 minutes with Garuda</b><span>and it re-runs on every commit, so the map never goes stale</span></div>
+      <div><b>36 of 42 figures exact</b><span>when re-counted with independent tools; the rest within 1% or explained</span></div>
+    </div>
+    <div class="ctas">
+      <a class="btn ink" href="mailto:contact@getgaruda.in?subject=Architecture%20audit%20for%20our%20repository">Get an audit of your repository</a>
+      <span class="small">Same report, on your code: what is riskiest to change and which of your own rules the code breaks.</span>
+    </div>
+  </div>
+</section>
 
 <section id="example">
   <div class="wrap">
@@ -514,6 +583,7 @@ garuda check . --diff HEAD  <span class="dim"># checks what you just changed</sp
   <div class="wrap">
     <div class="head"><h2>Questions people ask</h2></div>
     <div class="faq">
+      <details><summary>Has Garuda been tested on real codebases?</summary><div class="a"><p>Yes. We ran it on 11 production open-source codebases, 12.8 million lines in Go, Python and TypeScript, on one 8 GB laptop in 11.5 minutes. It read 290 team documents, found written rules broken in production code with file and line for each, and every figure we re-counted with separate tools matched exactly or within 1%. Ask us for the full audit report.</p></div></details>
       <details><summary>How is this different from open-source blast-radius tools?</summary><div class="a"><p>Blast radius is one input to Garuda, not the product. Garuda adds your team's own rules, a verdict before and after each edit, a list of what it could not verify, and a tamper-evident record of every saved check.</p></div></details>
       <details><summary>Why not just ask my AI assistant to check its own code?</summary><div class="a"><p>Then the model is grading its own work. It can skip a rule, invent one or change its answer on the next run, and it leaves no record. Garuda's checks are deterministic and run outside the assistant, so the same change always gets the same verdict.</p></div></details>
       <details><summary>How does Garuda learn our rules?</summary><div class="a"><p>It reads your code and your design documents and decision records, and drafts a rulebook with <code>garuda rulebook generate</code>. A person on your team reviews and approves it before anything is enforced. Starter templates cover common cases such as payment code and layered architecture.</p></div></details>
