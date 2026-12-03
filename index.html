@@ -1202,7 +1202,7 @@ footer .sp { flex: 1; }
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap">
     <div class="reveal in">
-      <div class="eyebrow"><span class="pulse-dot"></span><span>v1.9.11 · Deterministic Change Control · Apache-2.0</span></div>
+      <div class="eyebrow"><span class="pulse-dot"></span><span>v1.9.14 · Deterministic Change Control · Apache-2.0</span></div>
       <h1>AI writes the code.<br><span class="grad">Garuda governs the change.</span></h1>
       <p class="lead">Before and after every edit, Garuda verifies your AI coding agent against your compiler AST, blast-radius graph, and approved team rules—100% on your machine, with RFC 6962 cryptographic receipts.</p>
       <div class="ctas">
@@ -1215,7 +1215,8 @@ footer .sp { flex: 1; }
         <span class="pill">Claude Code</span>
         <span class="pill">Cursor</span>
         <span class="pill">Codex</span>
-        <span class="pill">54 MCP Tools</span>
+        <span class="pill">58 MCP Tools</span>
+        <span class="pill">MCP over HTTP + OAuth 2.1</span>
       </div>
     </div>
 
@@ -1507,10 +1508,10 @@ footer .sp { flex: 1; }
       <div class="sec-head" style="margin-bottom:24px;">
         <div class="sec-kicker"><span>●</span><span>Garuda Teams · Early Access</span></div>
         <h2>Every pull request tells the right team what it can break.</h2>
-        <p class="lead">Install the GitHub App, merge one setup pull request, and every PR gets a deterministic brief: blast radius, CODEOWNERS impact, rule verdicts, and exact coverage.</p>
+        <p class="lead">Install the GitHub App, add <code>services.yaml</code> or <code>CODEOWNERS</code>, and every PR gets one idempotent Change Brief: impacted services, reverse AST call paths to entrypoints, owners to notify, rule verdicts, and exact coverage.</p>
       </div>
       <ul class="points">
-        <li><h3>Downstream owners hear immediately</h3><p>Reads your <code>CODEOWNERS</code> file and notifies teams whose code can break—even when none of their files were directly edited.</p></li>
+        <li><h3>Downstream owners hear immediately</h3><p>Maps touched symbols backwards to HTTP, CLI, and <code>services.yaml</code> entrypoints, then notifies <code>CODEOWNERS</code> teams whose services can break—even when none of their files were directly edited.</p></li>
         <li><h3>Honest coverage reporting</h3><p>A green check means every changed file was analyzed. Any unverified path is stated plainly instead of passing silently.</p></li>
         <li><h3>Source code never leaves your CI</h3><p>Executes inside your own GitHub Actions runner. Only symbol names, paths, and verdicts are reported—never source code.</p></li>
       </ul>
@@ -1538,6 +1539,8 @@ footer .sp { flex: 1; }
               <tr><td><span class="sev low">LOW</span></td><td><code>notify.Send</code></td><td><code>@acme/platform</code></td></tr>
             </tbody>
           </table>
+          <h4>Reverse call path to entrypoint</h4>
+          <p><code>POST /v1/charges → ChargeHandler → ledger.Post</code> (depth 2 · <code>OBSERVATION</code>)</p>
           <h4>Your rules</h4>
           <p>4 rules checked · 0 net-new violations · Coverage: <b>complete</b> (3 of 3 changed files analysed).</p>
         </div>
@@ -1568,12 +1571,13 @@ footer .sp { flex: 1; }
         <h3 style="margin-top:26px;">2. Check your own repository</h3>
         <pre class="term-box"><button class="copy-btn" type="button">Copy</button>garuda init . --wizard      <span class="dim"># five short questions</span>
 garuda rulebook generate    <span class="dim"># drafts rules for you to approve</span>
-garuda check . --diff HEAD  <span class="dim"># checks what you just changed</span></pre>
+garuda check . --diff HEAD  <span class="dim"># checks what you just changed</span>
+garuda pr-brief --diff main...HEAD <span class="dim"># impacted services, entrypoints &amp; owners</span></pre>
       </div>
 
       <div class="panel-card">
         <h3>Install full engine + Dashboard</h3>
-        <p>Starts the local database, 54-tool MCP server, and progressive-disclosure dashboard at <code>localhost:8080</code>.</p>
+        <p>Starts the local database, 58-tool MCP server (stdio &amp; HTTP/OAuth 2.1), PDF report generator, and 10-surface dashboard at <code>localhost:8080</code>.</p>
         <div class="os-tabs" role="tablist" aria-label="Operating system">
           <button type="button" role="tab" aria-selected="true" data-os="unix">macOS &amp; Linux</button>
           <button type="button" role="tab" aria-selected="false" data-os="win">Windows PowerShell</button>
@@ -1586,7 +1590,8 @@ garuda check . --diff HEAD  <span class="dim"># checks what you just changed</sp
           <li><b>Claude Code:</b> <code>/plugin marketplace add myshra777-ai/garuda</code></li>
           <li><b>Codex:</b> <code>codex plugin marketplace add myshra777-ai/garuda</code></li>
           <li><b>Cursor &amp; Claude Desktop:</b> <code>garuda init</code> configures them automatically</li>
-          <li><b>Any MCP client:</b> run <code>garuda-mcp</code> over stdio</li>
+          <li><b>Any MCP client (stdio):</b> run <code>garuda-mcp</code> locally</li>
+          <li><b>Connect by URL (HTTP + OAuth 2.1):</b> run <code>garuda-mcp --http</code> at <code>http://127.0.0.1:8096/mcp</code></li>
         </ul>
       </div>
     </div>
@@ -1606,8 +1611,8 @@ garuda check . --diff HEAD  <span class="dim"># checks what you just changed</sp
       <details><summary>Why not just ask my AI assistant to check its own code?</summary><div class="ans"><p>Asking the model to grade its own work is non-deterministic: it can skip a rule, hallucinate compliance, or change its answer on the next run. Garuda executes deterministic compiler-grade checks outside the assistant so the same diff always gets the same verdict.</p></div></details>
       <details><summary>How does Garuda learn our architecture and rules?</summary><div class="ans"><p>It reads your AST, ADRs, design specs, and existing agent rules, then drafts an editable Base Rulebook via <code>garuda rulebook generate</code>. A human on your team reviews and approves it before anything is enforced.</p></div></details>
       <details><summary>Does my source code leave my machine?</summary><div class="ans"><p>With the open-source engine, never. Everything runs locally with telemetry off by default. With Garuda Teams, analysis runs inside your own GitHub Actions runner and only symbol metadata and verdicts leave CI—never file contents.</p></div></details>
-      <details><summary>Which languages and AI assistants are supported?</summary><div class="ans"><p>Go is analyzed with the compiler's own type checker (<code>go/types</code>). Python, TypeScript, and Java are supported in beta. Works with Claude Code, Cursor, Codex, and any MCP client on macOS, Linux, and Windows.</p></div></details>
-      <details><summary>Is Garuda free? What is paid?</summary><div class="ans"><p>The Garuda engine, CLI, 54-tool MCP server, and local 10-surface dashboard are free and open source under Apache-2.0. Garuda Teams (the GitHub App for cross-team PR briefs and CODEOWNERS alerts) is in early access—free for design partners.</p></div></details>
+      <details><summary>Which languages and AI assistants are supported?</summary><div class="ans"><p>Go is analyzed with the compiler's own type checker (<code>go/types</code>). Python and TypeScript (including monorepos) are supported; Java is in beta. Works with Claude Code, Cursor, Codex, Windsurf, VS Code, Gemini CLI, and any MCP client over stdio or HTTP/OAuth 2.1 on macOS, Linux, and Windows.</p></div></details>
+      <details><summary>Is Garuda free? What is paid?</summary><div class="ans"><p>The Garuda engine, CLI (including <code>garuda pr-brief</code>, <code>garuda history</code>, <code>garuda brief</code>, and PDF reports), 58-tool MCP server, and local 10-surface dashboard are free and open source under Apache-2.0. Garuda Teams (early access, free for design partners) and Garuda Harness (in development) unlock with offline Ed25519 access keys.</p></div></details>
     </div>
   </div>
 </section>
