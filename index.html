@@ -1225,7 +1225,7 @@ footer .sp { flex: 1; }
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap">
     <div class="reveal in">
-      <div class="eyebrow"><span class="pulse-dot"></span><span>v1.9.15 · Deterministic Change Control · Apache-2.0</span></div>
+      <div class="eyebrow"><span class="pulse-dot"></span><span>v1.9.16 · Deterministic Change Control · Apache-2.0</span></div>
       <h1>AI writes the code.<br><span class="grad">Garuda governs the change.</span></h1>
       <p class="lead">Before and after every edit, Garuda verifies your AI coding agent against your compiler AST, blast-radius graph, and approved team rules—100% on your machine, with RFC 6962 cryptographic receipts.</p>
       <div class="ctas">
@@ -1609,8 +1609,8 @@ footer .sp { flex: 1; }
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow"><span>Real Enterprise Failure Patterns</span></div>
-      <h2>Built on the painful edge cases enterprises actually suffer in production.</h2>
-      <p class="lead">Every scenario below is anonymized to keep the focus on the engineering failure pattern—and why deterministic change control matters more than ever.</p>
+      <h2>The cost of uncontrolled software change—and real failure patterns.</h2>
+      <p class="lead">Case 01 is an anonymized founder-observed rollout scenario; Cases 02–06 are illustrative enterprise failure patterns. Industry figures below provide broader economic context.</p>
     </div>
 
     <div class="stat-strip">
@@ -1632,13 +1632,13 @@ footer .sp { flex: 1; }
       <div class="ec-card">
         <span class="ec-tag">CASE 01 · ROLLOUT &amp; HARD DELETE</span>
         <h3>The 30-Lakh Rollout &amp; Irreversible Database Deletion</h3>
-        <p><strong>What happened:</strong> A feature rolled out to 30 lakh (3M) customers across three cohorts. Cohorts 1 and 2 succeeded, but Cohort 3 (15,000 users) triggered an unhandled edge case that executed a <strong>hard delete</strong> on the customer coverage database. With rollout held open, primary records were irreversibly wiped—forcing emergency recovery from one surviving replica.</p>
+        <p><strong>What happened:</strong> A feature rolled out to 30 lakh (3M) customers across three cohorts. Cohorts 1 and 2 succeeded, but Cohort 3 (15,000 users) triggered an unhandled edge case that executed a <strong>hard delete</strong> on the customer coverage database. With rollout held open, active records were deleted from the primary database—leaving recovery dependent on a single retained master replica.</p>
         <p><strong>How Garuda prevents it:</strong> Traces cohort handlers down to persistence layers, blocks unguarded hard-delete paths via fail-closed data-safety policies, and provides a safe soft-delete workaround before merge.</p>
       </div>
       <div class="ec-card">
         <span class="ec-tag">CASE 02 · FINANCIAL LOGIC DRIFT</span>
         <h3>The 10× Currency &amp; Unit Mismatch</h3>
-        <p><strong>What happened:</strong> A billing helper switched from major units to sub-units while a downstream settlement worker retained the old multiplier—causing silent 10× overcharges in production even though both services compiled cleanly.</p>
+        <p><strong>What happened:</strong> A pricing calculation applied a different scaling multiplier than a downstream settlement service (such as 48 Crore vs. 4.8 Crore—a 10× discrepancy), passing compilation cleanly while distorting production billing.</p>
         <p><strong>How Garuda prevents it:</strong> Maps every downstream consumer of shared pricing helpers and surfaces conflicting team formula conventions before merge.</p>
       </div>
       <div class="ec-card">
@@ -1783,6 +1783,35 @@ garuda pr-brief --diff main...HEAD <span class="dim"># impacted services, entryp
 </section>
 
 <!-- FAQ -->
+
+<section id="limitations">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span>Epistemic Honesty</span></div>
+      <h2>What Garuda can—and cannot—guarantee.</h2>
+      <p class="lead">Credible change control is explicit about its boundaries. Garuda reports coverage gaps and unknowns instead of pretending an incomplete check is safe.</p>
+    </div>
+    <div class="ec-grid">
+      <div class="ec-card">
+        <h3>Code &amp; Impact Boundaries</h3>
+        <p>Go has compiler-backed <code>go/types</code> analysis; Python and TypeScript/JS use static AST/import indexing. Dynamic dispatch, reflection, or unindexed services may remain unresolved and are surfaced as coverage gaps.</p>
+      </div>
+      <div class="ec-card">
+        <h3>Contracts &amp; Runtime Telemetry</h3>
+        <p><code>P5</code> contract extraction uses recognizable route/client patterns, not every dynamic SDK. <code>P7</code> reconciles supplied OTLP/JSON traces and is not an always-on production APM agent.</p>
+      </div>
+      <div class="ec-card">
+        <h3>AI Repairs &amp; Human Review</h3>
+        <p>Garuda gives your LLM a grounded repair brief and rechecks the diff, but does not independently guarantee business behavior without automated tests and human sign-off.</p>
+      </div>
+      <div class="ec-card">
+        <h3>Hooks, CI &amp; Merkle Proofs</h3>
+        <p>Local hooks can be bypassed; required CI status checks are the real merge gate. The RFC 6962 ledger proves integrity of recorded evidence—not perfection of every analysis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="faq" class="alt">
   <div class="wrap">
     <div class="sec-head reveal">
