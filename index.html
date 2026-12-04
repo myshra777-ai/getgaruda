@@ -1175,6 +1175,17 @@ footer .sp { flex: 1; }
 .ec-card p:last-child { margin-bottom: 0; }
 @media (max-width: 900px) { .uc-grid, .stat-strip, .ec-grid { grid-template-columns: 1fr; } }
 
+
+/* Curated Release Highlights */
+.rel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.rel-card { background: var(--card, #fff); border: 1px solid var(--line, #e4e1d8); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.rel-ver { display: flex; align-items: center; justify-content: space-between; font: 600 12px var(--mono, monospace); color: var(--accent, #0f766e); }
+.rel-date { color: var(--muted, #6b7280); font-weight: 500; }
+.rel-card h3 { margin: 0; font-size: 16px; }
+.rel-item { font-size: 13px; color: var(--muted, #57534e); line-height: 1.5; margin: 0; }
+.rel-item strong { color: var(--ink, #111827); }
+@media (max-width: 900px) { .rel-grid { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -1807,6 +1818,43 @@ garuda pr-brief --diff main...HEAD <span class="dim"># impacted services, entryp
       <div class="ec-card">
         <h3>Hooks, CI &amp; Merkle Proofs</h3>
         <p>Local hooks can be bypassed; required CI status checks are the real merge gate. The RFC 6962 ledger proves integrity of recorded evidence—not perfection of every analysis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="releases" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span>Continuous Precision</span></div>
+      <h2>Recent releases—what shipped, what improved, and why it matters.</h2>
+      <p class="lead">Every release hardens graph accuracy, contract coverage, and evidence integrity across real production codebases. <a href="https://github.com/myshra777-ai/garuda/blob/main/docs/RELEASE_HISTORY.md" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Read the full technical release log →</a></p>
+    </div>
+
+    <div class="rel-grid">
+      <div class="rel-card">
+        <div class="rel-ver"><span>v1.9.16</span><span class="rel-date">Dec 2026</span></div>
+        <h3>Contracts, Live OTel &amp; 60 MCP Tools</h3>
+        <p class="rel-item"><strong>Added:</strong> P5 Contract Intelligence (<code>garuda contract</code> for OpenAPI, Protobuf &amp; GraphQL), P7 Runtime OTel Reconciliation (<code>garuda runtime reconcile</code>), optional P5/P7 GitHub Action gates, and unlocked Teams &amp; Harness dashboard studios.</p>
+        <p class="rel-item"><strong>Strengthened:</strong> Smarter parameterized URL matching for client calls, collapsed PR diff comments, explicit technical limitations documentation, and zero-drift 60-tool manifest verification.</p>
+        <p class="rel-item"><strong>Why it matters:</strong> Connects static code, API contracts, and supplied runtime telemetry into one repeatable pre-merge gate with higher signal and fewer false positives.</p>
+      </div>
+
+      <div class="rel-card">
+        <div class="rel-ver"><span>v1.9.15</span><span class="rel-date">Dec 2026</span></div>
+        <h3>PR Change Briefs, Change History &amp; OAuth 2.1</h3>
+        <p class="rel-item"><strong>Added:</strong> Reverse-AST service &amp; entrypoint tracing (<code>services.yaml</code> + <code>CODEOWNERS</code>), P11 Git Change History &amp; rule trends, P12 AI Onboarding Briefs, Draft ADRs, PDF audit reports, MCP OAuth 2.1, and offline Ed25519 access keys.</p>
+        <p class="rel-item"><strong>Strengthened:</strong> Eliminated noisy foreign-language example policy warnings on Go PRs and hardened git-history command execution.</p>
+        <p class="rel-item"><strong>Why it matters:</strong> Engineering leads and owning teams see exact service impact before review starts, while web and IDE AI clients connect securely by URL.</p>
+      </div>
+
+      <div class="rel-card">
+        <div class="rel-ver"><span>v1.9.14</span><span class="rel-date">Nov 2026</span></div>
+        <h3>Evidence-Driven Verdicts &amp; Deterministic Graphs</h3>
+        <p class="rel-item"><strong>Added:</strong> Streamable HTTP MCP transport with tenant/workspace pinning, measured 3-hop blast radius, and explicit <code>OBSERVATION</code> vs. <code>INFERENCE</code> edge labeling.</p>
+        <p class="rel-item"><strong>Strengthened:</strong> Evidence coverage now decides effective verdicts (preventing unanalyzed code from passing <code>ALLOW</code>), deterministic Python/TypeScript/Go graph resolution, production-only hub filtering, and soft memory limits for 8 GB laptops.</p>
+        <p class="rel-item"><strong>Why it matters:</strong> Higher precision across multi-language call graphs and honest coverage reporting—verified across 12.76M lines of open-source code.</p>
       </div>
     </div>
   </div>
