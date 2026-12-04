@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Garuda — Software Change Control &amp; Agent Orchestration</title>
-<meta name="description" content="Understand every system. Govern every change. Orchestrate every agent. The control plane for AI-driven software change—deterministic AST, contract, and live OTel verification with RFC 6962 proof.">
+<title>Garuda — Governance &amp; Change Control for AI-Generated Software</title>
+<meta name="description" content="AI writes the code. Garuda governs the change. Every AI-written change is checked against your system and your team's rules, before and after the edit, on your machine, with cryptographic RFC 6962 proof. Tested on 12.8 million lines of open-source code.">
 <meta name="theme-color" content="#F7F7F3">
 <link rel="icon" href="img/favicon.png">
-<meta property="og:title" content="Garuda — Understand every system. Govern every change. Orchestrate every agent.">
-<meta property="og:description" content="The control plane for AI-driven software change. Engine (open source), Teams (early access), and Harness (in development).">
+<meta property="og:title" content="Garuda — AI writes the code. Who governs the change?">
+<meta property="og:description" content="Checks every AI-written change against your architecture and team rules, before and after the edit. Runs locally. Free and open source.">
 <meta property="og:image" content="img/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1152,6 +1152,29 @@ footer .sp { flex: 1; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Use Cases, Full-Stack Diagram & Enterprise Edge-Case Studies */
+.uc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.uc-card { background: var(--card, #fff); border: 1px solid var(--line, #e4e1d8); border-radius: 14px; padding: 20px; }
+.uc-kicker { font: 600 11px var(--mono, monospace); text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent, #0f766e); margin-bottom: 6px; }
+.uc-card h3 { margin: 0 0 8px; font-size: 16px; }
+.uc-card p { margin: 0; font-size: 13.5px; color: var(--muted, #57534e); line-height: 1.55; }
+.fs-diagram { background: #111315; color: #e6e8eb; border: 1px solid rgba(255,255,255,0.10); border-radius: 16px; padding: 22px; margin-top: 28px; overflow-x: auto; }
+.fs-diagram-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font: 500 12px var(--mono, monospace); color: #9aa3ae; }
+.fs-diagram svg { width: 100%; min-width: 720px; height: auto; display: block; }
+.stat-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 22px 0 26px; }
+.stat-box { background: var(--card, #fff); border: 1px solid var(--line, #e4e1d8); border-radius: 12px; padding: 16px 18px; }
+.stat-num { font: 700 26px var(--display, serif); color: var(--ink, #111); margin-bottom: 4px; }
+.stat-desc { font-size: 12.5px; color: var(--muted, #57534e); line-height: 1.45; }
+.stat-desc a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.ec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ec-card { background: var(--card, #fff); border: 1px solid var(--line, #e4e1d8); border-radius: 14px; padding: 20px; }
+.ec-tag { display: inline-block; font: 600 10.5px var(--mono, monospace); padding: 2px 8px; border-radius: 999px; background: rgba(15,118,110,0.10); color: #0f766e; margin-bottom: 8px; }
+.ec-card h3 { margin: 0 0 8px; font-size: 16px; }
+.ec-card p { margin: 0 0 8px; font-size: 13px; color: var(--muted, #57534e); line-height: 1.55; }
+.ec-card p:last-child { margin-bottom: 0; }
+@media (max-width: 900px) { .uc-grid, .stat-strip, .ec-grid { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -1202,9 +1225,9 @@ footer .sp { flex: 1; }
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap">
     <div class="reveal in">
-      <div class="eyebrow"><span class="pulse-dot"></span><span>v1.9.15 · Software Change Control Plane · Apache-2.0</span></div>
-      <h1>Understand every system.<br><span class="grad">Govern every change. Orchestrate every agent.</span></h1>
-      <p class="lead">The control plane for AI-driven software change. Deterministic AST graphs, contract (P5) and live OTel (P7) verification, and Merkle-sealed receipts—running inside your own CI so source code never leaves your network.</p>
+      <div class="eyebrow"><span class="pulse-dot"></span><span>v1.9.15 · Deterministic Change Control · Apache-2.0</span></div>
+      <h1>AI writes the code.<br><span class="grad">Garuda governs the change.</span></h1>
+      <p class="lead">Before and after every edit, Garuda verifies your AI coding agent against your compiler AST, blast-radius graph, and approved team rules—100% on your machine, with RFC 6962 cryptographic receipts.</p>
       <div class="ctas">
         <a class="btn primary" href="#walkthrough" id="hero-watch-btn">▶ Watch 49s Walkthrough</a>
         <a class="btn ghost" href="#start">Try it free</a>
@@ -1215,8 +1238,7 @@ footer .sp { flex: 1; }
         <span class="pill">Claude Code</span>
         <span class="pill">Cursor</span>
         <span class="pill">Codex</span>
-        <span class="pill">60 MCP Tools</span>
-        <span class="pill">P5 Contracts &amp; P7 OTel</span>
+        <span class="pill">58 MCP Tools</span>
         <span class="pill">MCP over HTTP + OAuth 2.1</span>
       </div>
     </div>
@@ -1486,6 +1508,167 @@ footer .sp { flex: 1; }
 </section>
 
 <!-- PRIVACY -->
+
+<section id="use-cases">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span>What You Can Do With Garuda</span></div>
+      <h2>Know what breaks—from store function to production user—before you merge.</h2>
+      <p class="lead">Traditional linters, unit tests, and diff-only AI reviewers check isolated files. Garuda maps the full chain and pairs with your LLM of choice to propose a safe, non-breaking architectural workaround.</p>
+    </div>
+
+    <div class="uc-grid">
+      <div class="uc-card">
+        <div class="uc-kicker">01 · Full-Stack Impact</div>
+        <h3>Trace any function to production</h3>
+        <p>Edit or remove a core store function like <code>pg.store.CallPayments</code> and immediately see every backend handler, API contract, frontend screen, and live customer flow it touches.</p>
+      </div>
+      <div class="uc-card">
+        <div class="uc-kicker">02 · LLM Safe Workaround</div>
+        <h3>Keep architecture stable with your LLM</h3>
+        <p>Pair Garuda with Claude, Codex, Gemini, or Cursor. Instead of guessing, your agent receives exact callers, rules, and self-repair steps to ship a non-breaking workaround.</p>
+      </div>
+      <div class="uc-card">
+        <div class="uc-kicker">03 · Rollout &amp; Data Safety</div>
+        <h3>Stop hard-delete &amp; cohort disasters</h3>
+        <p>Block destructive database operations, silent 10× unit mismatches, and ghost API dependencies before a feature rollout ever reaches customers.</p>
+      </div>
+      <div class="uc-card">
+        <div class="uc-kicker">04 · Cross-Team Alignment</div>
+        <h3>Notify owning teams automatically</h3>
+        <p>When a pull request reaches code owned by another team, Garuda flags the impact and alerts owning leads before review even begins.</p>
+      </div>
+      <div class="uc-card">
+        <div class="uc-kicker">05 · Live Runtime Proof</div>
+        <h3>Reconcile static code with OTel traces</h3>
+        <p>Compare exported handlers against live OpenTelemetry spans to confirm what runs in production and surface shadow paths or runtime deviations.</p>
+      </div>
+      <div class="uc-card">
+        <div class="uc-kicker">06 · Cryptographic Audit</div>
+        <h3>Tamper-evident RFC 6962 receipts</h3>
+        <p>Every human and AI check produces a reproducible Merkle receipt so engineering leaders and auditors can prove what was verified.</p>
+      </div>
+    </div>
+
+    <div class="fs-diagram" role="img" aria-label="Full-stack blast radius from pg.store.CallPayments to frontend and production users, paired with LLM safe workaround">
+      <div class="fs-diagram-head">
+        <span>FULL-STACK CHANGE IMPACT &amp; LLM WORKAROUND LOOP · pg.store.CallPayments</span>
+        <span style="color:#34d399;">● DETERMINISTIC AST + CONTRACT + OTEL</span>
+      </div>
+      <svg viewBox="0 0 920 220">
+        <defs>
+          <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+          </marker>
+          <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+          </marker>
+        </defs>
+        <line x1="185" y1="62" x2="225" y2="62" stroke="#34d399" stroke-width="2" marker-end="url(#arr-g)" />
+        <line x1="405" y1="62" x2="445" y2="62" stroke="#34d399" stroke-width="2" marker-end="url(#arr-g)" />
+        <line x1="625" y1="62" x2="665" y2="62" stroke="#fbbf24" stroke-width="2" marker-end="url(#arr-a)" />
+        <path d="M 760 102 C 760 155, 680 165, 610 165 L 320 165" fill="none" stroke="#34d399" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr-g)" />
+
+        <g transform="translate(15, 22)">
+          <rect width="170" height="80" rx="10" fill="#18221e" stroke="#34d399" stroke-width="1.6" />
+          <text x="12" y="22" fill="#8b949e" font-size="9.5" font-family="monospace">1 · EDITED SYMBOL</text>
+          <text x="12" y="44" fill="#f8fafc" font-size="12.5" font-weight="600">pg.store.CallPayments</text>
+          <text x="12" y="64" fill="#9aa3ae" font-size="10.5" font-family="monospace">Modified or removed</text>
+        </g>
+        <g transform="translate(230, 22)">
+          <rect width="175" height="80" rx="10" fill="#181c20" stroke="rgba(255,255,255,0.18)" stroke-width="1.3" />
+          <text x="12" y="22" fill="#8b949e" font-size="9.5" font-family="monospace">2 · BACKEND CALLERS</text>
+          <text x="12" y="44" fill="#f8fafc" font-size="12.5" font-weight="600">ChargeHandler · Refund</text>
+          <text x="12" y="64" fill="#9aa3ae" font-size="10.5" font-family="monospace">3 services · 2 workers</text>
+        </g>
+        <g transform="translate(450, 22)">
+          <rect width="175" height="80" rx="10" fill="#181c20" stroke="rgba(255,255,255,0.18)" stroke-width="1.3" />
+          <text x="12" y="22" fill="#8b949e" font-size="9.5" font-family="monospace">3 · API CONTRACT (P5)</text>
+          <text x="12" y="44" fill="#f8fafc" font-size="12.5" font-weight="600">POST /v1/charges</text>
+          <text x="12" y="64" fill="#9aa3ae" font-size="10.5" font-family="monospace">OpenAPI · Proto · GraphQL</text>
+        </g>
+        <g transform="translate(670, 22)">
+          <rect width="235" height="80" rx="10" fill="#261e12" stroke="#fbbf24" stroke-width="1.6" />
+          <text x="12" y="22" fill="#fbbf24" font-size="9.5" font-family="monospace">4 · FRONTEND &amp; PROD USERS</text>
+          <text x="12" y="44" fill="#f8fafc" font-size="12.5" font-weight="600">Checkout UI &amp; Live Refunds</text>
+          <text x="12" y="64" fill="#d4d9df" font-size="10.5" font-family="monospace">Verified via P7 OTel spans</text>
+        </g>
+
+        <g transform="translate(15, 130)">
+          <rect width="300" height="72" rx="10" fill="#13251f" stroke="#34d399" stroke-width="1.6" />
+          <text x="14" y="22" fill="#34d399" font-size="9.5" font-family="monospace">5 · GARUDA + YOUR LLM (CLAUDE · CODEX · GEMINI)</text>
+          <text x="14" y="43" fill="#f8fafc" font-size="12.5" font-weight="600">Safe Non-Breaking Workaround</text>
+          <text x="14" y="60" fill="#9aa3ae" font-size="10.5" font-family="monospace">Adapter shim · 0 broken callers · Merkle sealed</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="edge-cases" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span>Real Enterprise Failure Patterns</span></div>
+      <h2>Built on the painful edge cases enterprises actually suffer in production.</h2>
+      <p class="lead">Every scenario below is anonymized to keep the focus on the engineering failure pattern—and why deterministic change control matters more than ever.</p>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat-box">
+        <div class="stat-num">$2.41 Trillion</div>
+        <div class="stat-desc">Estimated annual cost of poor software quality in the U.S. alone, alongside ~$1.52T in technical debt (<a href="https://www.it-cisq.org/the-cost-of-poor-quality-software-in-the-us-a-2022-report/" target="_blank" rel="noopener">CISQ Report</a>).</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">57% &gt; $100K · 20% &gt; $1M</div>
+        <div class="stat-desc">Share of organizations reporting their last major outage cost over $100,000, with 1 in 5 exceeding $1M (<a href="https://uptimeinstitute.com/about-ui/press-releases/uptime-announces-annual-outage-analysis-report-2026" target="_blank" rel="noopener">Uptime Institute 2026</a>).</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">Higher Instability</div>
+        <div class="stat-desc">DORA research shows rapid AI code adoption correlates with higher delivery instability and change failures without verification guardrails (<a href="https://www.splunk.com/en_us/blog/learn/state-of-devops.html" target="_blank" rel="noopener">DORA / State of DevOps</a>).</div>
+      </div>
+    </div>
+
+    <div class="ec-grid">
+      <div class="ec-card">
+        <span class="ec-tag">CASE 01 · ROLLOUT &amp; HARD DELETE</span>
+        <h3>The 30-Lakh Rollout &amp; Irreversible Database Deletion</h3>
+        <p><strong>What happened:</strong> A feature rolled out to 30 lakh (3M) customers across three cohorts. Cohorts 1 and 2 succeeded, but Cohort 3 (15,000 users) triggered an unhandled edge case that executed a <strong>hard delete</strong> on the customer coverage database. With rollout held open, primary records were irreversibly wiped—forcing emergency recovery from one surviving replica.</p>
+        <p><strong>How Garuda prevents it:</strong> Traces cohort handlers down to persistence layers, blocks unguarded hard-delete paths via fail-closed data-safety policies, and provides a safe soft-delete workaround before merge.</p>
+      </div>
+      <div class="ec-card">
+        <span class="ec-tag">CASE 02 · FINANCIAL LOGIC DRIFT</span>
+        <h3>The 10× Currency &amp; Unit Mismatch</h3>
+        <p><strong>What happened:</strong> A billing helper switched from major units to sub-units while a downstream settlement worker retained the old multiplier—causing silent 10× overcharges in production even though both services compiled cleanly.</p>
+        <p><strong>How Garuda prevents it:</strong> Maps every downstream consumer of shared pricing helpers and surfaces conflicting team formula conventions before merge.</p>
+      </div>
+      <div class="ec-card">
+        <span class="ec-tag">CASE 03 · P5 CONTRACTUAL HOLE</span>
+        <h3>The Ghost API Dependency That Broke Checkout</h3>
+        <p><strong>What happened:</strong> A backend cleanup renamed an internal route and dropped a response field. Backend tests stayed green, while live customer checkout screens failed silently with 404/500 errors.</p>
+        <p><strong>How Garuda prevents it:</strong> <code>garuda contract scan|diff</code> reconciles OpenAPI, Protobuf, and GraphQL specs against backend handlers and frontend calls with exact <code>file:line</code> evidence.</p>
+      </div>
+      <div class="ec-card">
+        <span class="ec-tag">CASE 04 · CROSS-TEAM RIPPLE</span>
+        <h3>The Shared Store Refactor (<code>pg.store.CallPayments</code>)</h3>
+        <p><strong>What happened:</strong> Optimizing a shared store helper altered error behavior for three upstream APIs and two background refund workers owned by teams who were never tagged on the PR.</p>
+        <p><strong>How Garuda prevents it:</strong> Reverse-AST tracing (<code>garuda pr-brief</code> + <code>services.yaml</code> + <code>CODEOWNERS</code>) identifies every impacted service and alerts owning teams automatically.</p>
+      </div>
+      <div class="ec-card">
+        <span class="ec-tag">CASE 05 · UNGOVERNED AI / HOTFIX</span>
+        <h3>The "Quick Fix" That Bypassed Tenant Isolation</h3>
+        <p><strong>What happened:</strong> Under incident pressure—or via an unguided coding agent—a handler imported the raw DB driver directly, bypassing tenant scoping, audit logs, and idempotency checks.</p>
+        <p><strong>How Garuda prevents it:</strong> Compiles written team rules (<code>CLAUDE.md</code>, ADRs, YAML policies) into a fail-closed Talon gate with an instant self-repair prompt.</p>
+      </div>
+      <div class="ec-card">
+        <span class="ec-tag">CASE 06 · P7 RUNTIME DRIFT</span>
+        <h3>The Phantom Production Path</h3>
+        <p><strong>What happened:</strong> Engineers refactored a handler believed to be dead code, while live partner webhooks were still routing through it in production.</p>
+        <p><strong>How Garuda prevents it:</strong> <code>garuda runtime reconcile</code> correlates live OpenTelemetry traces with static AST symbols to prove what actually executes in production.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="privacy">
   <div class="wrap priv-grid">
     <div class="sec-head reveal" style="margin-bottom:0;">
