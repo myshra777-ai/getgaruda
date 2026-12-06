@@ -1276,9 +1276,9 @@ footer .sp { flex: 1; }
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap">
     <div class="reveal in">
-      <div class="eyebrow"><span class="pulse-dot"></span><span>v1.9.16 · Deterministic Change Control · Apache-2.0</span></div>
-      <h1>AI writes the code.<br><span class="grad">Garuda governs the change.</span></h1>
-      <p class="lead">Before and after every edit, Garuda verifies your AI coding agent against your compiler AST, blast-radius graph, and approved team rules—running locally or inside your CI, with RFC 6962 cryptographic receipts.</p>
+      <div class="eyebrow"><span class="pulse-dot"></span><span>v1.9.16 · Deterministic Software Governance · Code · Cloud · Agents</span></div>
+      <h1>AI writes the code.<br><span class="grad">Garuda proves what breaks.</span></h1>
+      <p class="lead"><strong>Garuda maps your code, cloud, and docs so teams and AI agents never guess what breaks.</strong> Verify every edit deterministically across codebases, cloud infrastructure, and multi-agent workflows—with zero LLM tokens for verification, substantially lower agent token spend and hallucination drift*, and RFC 6962 cryptographic receipts.</p>
       <div class="ctas">
         <a class="btn primary" href="#walkthrough" id="hero-watch-btn">▶ Watch 49s Walkthrough</a>
         <a class="btn ghost" href="#start">Try it free</a>
@@ -1809,6 +1809,22 @@ footer .sp { flex: 1; }
         <h3>Tamper-evident RFC 6962 receipts</h3>
         <p>Every human and AI check produces a reproducible Merkle receipt so engineering leaders and auditors can prove what was verified.</p>
       </div>
+      <div class="uc-card">
+        <div class="uc-kicker">07 · Instant Onboarding</div>
+        <h3>Clear system understanding on day one</h3>
+        <p>Give new engineers and coding agents a clean visual map of critical hubs, break points, and approved rules—replacing weeks of tribal-knowledge ramp-up.</p>
+      </div>
+      <div class="uc-card">
+        <div class="uc-kicker">08 · Zero Architecture &amp; LLM Drift</div>
+        <h3>Cut token waste and hallucinated checks*</h3>
+        <p>Feed agents compact, compiler-verified blast-radius slices instead of full repositories, eliminating probabilistic LLM drift and unverified compliance claims.</p>
+      </div>
+      <div class="uc-card">
+        <div class="uc-kicker">09 · Cloud-Deployed Software</div>
+        <h3>Code-to-Cloud IaC &amp; IAM verification</h3>
+        <p>Connect application SDK calls directly to Terraform, SAM, Serverless, and IAM policies to catch missing permissions, wildcards, and broken handlers before deploy.</p>
+      </div>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:16px;max-width:78ch;line-height:1.55;">* <strong>Verification &amp; token note:</strong> Garuda Engine, Talon Guard, Docs-to-Code, and Cloud Intelligence verification run with <strong>0 LLM tokens</strong> (100% deterministic local AST, IaC, and policy execution). Reductions in AI agent token spend and hallucination rates vary by repository size and workflow, measured when agents query targeted Garuda blast-radius and hub briefs instead of repeatedly scanning full codebases.</p>
     </div>
 
     <div class="fs-diagram" role="img" aria-label="Full-stack blast radius from pg.store.CallPayments to frontend and production users, paired with LLM safe workaround">
@@ -2116,6 +2132,13 @@ garuda pr-brief --diff main...HEAD <span class="dim"># impacted services, entryp
       <h2>Questions people ask</h2>
     </div>
     <div class="faq-list reveal reveal-d1">
+      <details><summary>Does Garuda require an AI LLM to run?</summary><div class="ans"><p>No. Garuda's core Engine, Talon Guard, Docs-to-Code verifier, and Cloud Intelligence scanner are <strong>100% deterministic and use 0 LLM tokens</strong>. They rely on compiler ASTs, call graphs, IaC parsers, and explicit policy rules. LLMs are only used by your own coding agents (Claude Code, Cursor, Codex, Gemini) or when you opt into running agents inside Garuda Harness.</p></div></details>
+      <details><summary>Does Garuda support agentic workflows and deterministic execution?</summary><div class="ans"><p>Yes. Garuda Talon enforces fail-closed pre-edit and post-edit checks on any MCP-connected agent and Git hook. For multi-agent execution, <strong>Garuda Harness</strong> orchestrates four fixed roles (Orchestrator, Coder, Tester, Reviewer) with structured cross-agent handoffs, spend caps, and mandatory deterministic Talon verification before any change can land.</p></div></details>
+      <details><summary>Does Garuda Harness require a specific AI vendor?</summary><div class="ans"><p>No. Garuda Harness is completely vendor-agnostic and BYO-Key. You can assign any mix of <strong>Claude, Gemini, OpenAI/GPT, or DeepSeek</strong> across the four fixed roles—or run all four roles on one vendor's keys. Your model API keys stay strictly on your own local machine and are never sent to Garuda servers.</p></div></details>
+      <details><summary>Does Garuda support software built and deployed in the cloud?</summary><div class="ans"><p>Yes. Garuda works across all three domains of modern software engineering: <strong>code-heavy repositories</strong>, <strong>cloud-heavy architectures</strong>, and <strong>agentic execution</strong>. Garuda Cloud Intelligence deterministically maps application SDK calls to Terraform, CloudFormation/SAM, Serverless, Lambda handlers, Step Functions, and IAM policies—catching missing permissions, <code>Resource: "*"</code> wildcards, and 3-way drift before production.</p></div></details>
+      <details><summary>Is Garuda useful for a solo developer, or only large engineering teams?</summary><div class="ans"><p>Both. Solo developers and early-stage founders use the free, Apache-2.0 Garuda Engine to stop AI agents from breaking architecture, cut redundant agent context tokens*, and generate instant onboarding briefs. Growing and enterprise engineering teams add <strong>Garuda Teams</strong>, <strong>Cloud Intelligence</strong>, and <strong>Garuda Harness</strong> for multi-repo org graphs, PR change briefs, automatic owner alerts, and audit-ready compliance reports.</p></div></details>
+      <details><summary>What does Garuda do when it does not know something?</summary><div class="ans"><p>Garuda never guesses or fabricates a green pass. Every check separates verified static or runtime facts from <code>UNVERIFIED</code>, <code>OUT_OF_SCOPE</code>, or <code>INCONCLUSIVE</code> states. Whatever cannot be proven from compiler, IaC, or telemetry evidence is explicitly flagged and escalated for human review.</p></div></details>
+      <details><summary>How does Garuda reduce LLM token costs and hallucinations?</summary><div class="ans"><p>Instead of letting AI agents burn context windows re-reading entire repositories and guessing dependencies, Garuda supplies compact, compiler-verified hub briefs, exact caller blast-radius slices, and active team rules—then checks the resulting diff with <strong>0 LLM tokens</strong>*. That substantially reduces redundant prompt tokens and prevents agents from claiming unverified compliance.</p></div></details>
       <details><summary>Has Garuda been tested on real production codebases?</summary><div class="ans"><p>Yes. We ran it on 11 production open-source codebases—12.8 million lines across Go, Python, and TypeScript—on a single 8 GB Intel i3 laptop in 11 min 32 s. It read 290 team docs, flagged written rules broken in production code with file and line numbers, and matched independent tool recounts exactly or within 1%.</p></div></details>
       <details><summary>How is this different from open-source blast-radius tools?</summary><div class="ans"><p>Blast radius is one input to Garuda, not the whole product. Garuda adds your team's approved rules, pre-edit and post-edit verdicts, 0.0–1.0 multi-team formula weights, explicit 3-state epistemic reporting, and RFC 6962 Merkle receipts.</p></div></details>
       <details><summary>Why not just ask my AI assistant to check its own code?</summary><div class="ans"><p>Asking the model to grade its own work is non-deterministic: it can skip a rule, hallucinate compliance, or change its answer on the next run. Garuda executes deterministic compiler-grade checks outside the assistant so the same diff always gets the same verdict.</p></div></details>
