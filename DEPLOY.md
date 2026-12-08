@@ -1,16 +1,16 @@
-# Garuda website v5
+# Website preview and publication
 
-## Publish
-    cd ~/getgaruda
-    git pull
-    rm -rf img index.html DEPLOY.md
-    unzip -o ~/Downloads/getgaruda-site-v5.zip
-    git add -A && git commit -m "Website v5: animated change trace, darker look"
-    git push
+GitHub Pages serves main at getgaruda.in. Keep CNAME and .nojekyll unchanged.
 
-Keep the CNAME file. The commands above don't touch it.
+## Preview a PR
 
-## Fill in later (index.html, near the top of the <script> block)
-- CALL_URL = 'https://cal.com/...'   your booking link (Cal.com or Google Calendar)
-- WHATSAPP = '91XXXXXXXXXX'          WhatsApp business number, digits only, with country code
-Until CALL_URL is set, "Book a demo" opens an email to contact@getgaruda.in. "Ask us" opens your LinkedIn profile until WHATSAPP is set.
+```sh
+git fetch origin
+git switch --detach origin/site/interactive-control-plane
+node --test experience.test.cjs
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000 and check homepage, product lab, use cases, architecture, vision, research filters and charts. Check mobile layout, keyboard interactions, reduced-motion preference and contact links. The lab is synthetic and uses no API or authentication. Existing contact settings are in index.html (CALL_URL and WHATSAPP); blank values use existing contact fallbacks.
+
+Do not remove assets or replace the live site from an old zip. Review and merge the PR only after approval; main changes may automatically publish. No DNS or hosting changes are required. Roll back with a reviewed revert PR if necessary.
