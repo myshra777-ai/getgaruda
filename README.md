@@ -8,7 +8,12 @@ Garuda checks every change your AI coding assistant makes against your system an
 
 | Path | What it is |
 | :--- | :--- |
-| `index.html` | The whole site: one self-contained page (styles and script inline) |
+| `index.html` | Homepage (existing self-contained styles and script, product lab navigation) |
+| `demo.html`, `use-cases.html` | Local fictional dashboard and eight interactive scenarios |
+| `platform.html`, `vision.html`, `benchmarks.html` | Interactive product architecture, continuity and research explorer |
+| `experience.js`, `experience.css` | Dependency-free interaction and visual styles |
+| `experience-data.json`, `experience.test.cjs` | Fixture source and Node state-machine tests |
+| `WEBSITE_BLUEPRINT.md` | Information architecture, launch plan, evidence boundaries |
 | `img/` | Logo mark, favicon and the social preview image |
 | `CNAME` | Custom domain for GitHub Pages. Don't delete it |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
@@ -17,9 +22,11 @@ There is no build step. GitHub Pages serves the `main` branch as it is.
 
 ## Changing the site
 
-1. Edit `index.html`.
-2. Open it in a browser to check it.
-3. Commit and push to `main`. The live site updates in one to three minutes.
+1. Work on a branch and open a pull request; main is the live deployment source.
+2. Run `node --test experience.test.cjs` (Node 18+), then `python3 -m http.server 8000` and open `http://localhost:8000`.
+3. Review homepage, mock actions, mobile navigation, all charts and links. Merge only after approval.
+
+The product lab is fictional and has no live backend. See [website blueprint](WEBSITE_BLUEPRINT.md). If fixture data changes, update the embedded DATA in experience.js and run the matching-data test.
 
 Two settings near the top of the page's `<script>` control the contact buttons:
 
