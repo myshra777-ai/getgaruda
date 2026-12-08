@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Garuda — Governance &amp; Change Control for AI-Generated Software</title>
-<meta name="description" content="AI writes the code. Garuda governs the change. Every AI-written change is checked against your system and your team's rules, before and after the edit, on your machine, with cryptographic RFC 6962 proof. Tested on 12.8 million lines of open-source code.">
+<title>Garuda — Software Intelligence &amp; Change Control</title>
+<meta name="description" content="AI writes the code. Garuda governs the change. Every AI-written change is checked against your system and your team's rules, before and after the edit, on your machine, with cryptographic RFC 6962 proof. Reported December benchmark: 13.4 million lines across 12 frozen repositories.">
 <meta name="theme-color" content="#F7F7F3">
 <link rel="icon" href="img/favicon.png">
 <meta property="og:title" content="Garuda — AI writes the code. Who governs the change?">
@@ -1237,12 +1237,12 @@ footer .sp { flex: 1; }
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#walkthrough">Walkthrough</a>
-      <a href="#proof">12.8M LOC Proof</a>
+      <a href="benchmarks.html">Benchmarks</a>
       <a href="#example">Live Gate</a>
-      <a href="#why">Why Garuda</a>
-      <a href="#teams">For Teams</a>
+      <a href="vision.html">Vision</a>
+      <a href="platform.html">Platform</a>
       <a href="#start">Install</a>
-      <a href="#faq">FAQ</a>
+      <a href="roadmap.html">Roadmap</a>
     </nav>
     <span class="sp"></span>
     <div class="nav-actions">
@@ -1258,13 +1258,13 @@ footer .sp { flex: 1; }
   <a href="#platform">The Garuda Platform</a>
   <a href="#knowledge">Living Knowledge Base</a>
   <a href="#walkthrough">49s Dashboard Walkthrough</a>
-  <a href="#proof">12.8M LOC Proof</a>
+  <a href="benchmarks.html">Benchmarks</a>
   <a href="#example">Live Gate Simulator</a>
-  <a href="#why">Why Garuda</a>
+  <a href="vision.html">Vision</a>
   <a href="#privacy">Local-First Privacy</a>
   <a href="#teams">Garuda Teams</a>
   <a href="#start">Get Started</a>
-  <a href="#faq">FAQ</a>
+  <a href="roadmap.html">Roadmap</a>
   <a href="https://github.com/myshra777-ai/garuda" target="_blank" rel="noopener">GitHub Repository →</a>
 </div>
 
@@ -1277,8 +1277,8 @@ footer .sp { flex: 1; }
   <div class="wrap">
     <div class="reveal in">
       <div class="eyebrow"><span class="pulse-dot"></span><span>v1.9.16 · Deterministic Software Governance · Code · Cloud · Agents</span></div>
-      <h1>AI writes the code.<br><span class="grad">Garuda proves what breaks.</span></h1>
-      <p class="lead"><strong>Garuda maps your code, cloud, and docs so teams and AI agents never guess what breaks.</strong> Verify every edit deterministically across codebases, cloud infrastructure, and multi-agent workflows—with zero LLM tokens for verification, substantially lower agent token spend and hallucination drift*, and RFC 6962 cryptographic receipts.</p>
+      <h1>AI writes the code.<br><span class="grad">Garuda governs the change.</span></h1>
+      <p class="lead"><strong>Garuda connects code, cloud and engineering knowledge so teams and AI agents understand what changes affect and verify changes against approved rules.</strong> Verify supported code changes against your architecture and policies, with zero LLM tokens for deterministic checks, explicit evidence coverage and tamper-evident receipts. Commercial cloud and agent workflows have separate availability.</p>
       <div class="ctas">
         <a class="btn primary" href="#walkthrough" id="hero-watch-btn">▶ Watch 49s Walkthrough</a>
         <a class="btn ghost" href="#start">Try it free</a>
@@ -1349,7 +1349,7 @@ footer .sp { flex: 1; }
     <p class="say">Not another AI reviewer. <span>A deterministic gate around every change.</span></p>
     <div class="item"><b>Before &amp; after every edit</b><span>Pre-edit context, post-edit verification, and PR check</span></div>
     <div class="item"><b>Your rules, human-approved</b><span>Drafted from your docs &amp; ADRs, locked by your team</span></div>
-    <div class="item"><b>Zero-cloud local engine</b><span>Your source code never leaves your machine</span></div>
+    <div class="item"><b>Local-first engine</b><span>Local Engine analysis does not upload source</span></div>
   </div>
 </div>
 
@@ -1594,8 +1594,8 @@ footer .sp { flex: 1; }
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="sec-kicker"><span>●</span><span>Garuda Knowledge Base</span></div>
-      <h2>A living knowledge base for your entire engineering organization.</h2>
-      <p class="lead">Not another vector database or fuzzy AI chat memory. Garuda maintains an evidence-backed, commit-versioned knowledge system across three distinct layers.</p>
+      <h2>Software that remembers why.</h2>
+      <p class="lead">Our planned code-verified Knowledge Base will connect authorized historical decisions to current code, policies and runtime evidence. It builds on three existing product layers with different availability. Connectors and full feasibility workflows are planned, not shipped.</p>
     </div>
 
     <div class="kb-layout reveal reveal-d1">
@@ -1615,7 +1615,7 @@ footer .sp { flex: 1; }
       </div>
 
       <div class="kb-trace">
-        <h3>Example: modifying a claims settlement calculation</h3>
+        <h3>Illustrative target workflow: modifying a claims settlement calculation</h3>
         <ol>
           <li><strong>Engine</strong> retrieves the existing formula, its transitive callers, and applicable architecture rules.</li>
           <li><strong>Teams</strong> supplies the approved business definition and service ownership context.</li>
@@ -1626,65 +1626,12 @@ footer .sp { flex: 1; }
         </ol>
       </div>
     </div>
+    <p style="margin-top:24px">Remember what was decided. Verify what still exists. Understand what changing it would affect. <a href="vision.html">Explore the vision and planned Build vs. Revive workflow.</a></p>
   </div>
 </section>
 
-<section id="proof" class="alt">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-kicker"><span>●</span><span>Verified At Production Scale</span></div>
-      <h2>Tested on 12.8 million lines of real code.</h2>
-      <p class="lead">We pointed Garuda at 11 production open-source codebases in Go, Python, and TypeScript—two financial ledgers, a payments platform, a billing platform, two commerce platforms, a healthcare platform, a BI tool, two workflow engines, and a data-loading library. Zero configuration, one laptop.</p>
-    </div>
+<section id="proof" class="alt"><div class="wrap"><div class="sec-head"><div class="sec-kicker"><span>●</span><span>December 2026 · interim benchmark</span></div><h2>13.4 million lines. 12 frozen production repositories.</h2><p class="lead">Reported Run 4 and Codex Phase One/Two verification. The corrected laboratory builds are not released; broader governance parity remains unresolved.</p></div><ul class="stats-grid"><li class="stat-card"><b class="stat-val">36/36</b><span class="stat-lbl">Repeatable graph builds in each verification phase</span></li><li class="stat-card"><b class="stat-val">130/130</b><span class="stat-lbl">Selected labeled violations detected</span></li><li class="stat-card"><b class="stat-val">1,014,304</b><span class="stat-lbl">Run 4 graph edges</span></li><li class="stat-card"><b class="stat-val">4 min 10 s</b><span class="stat-lbl">Run 4 total indexing time</span></li></ul><p style="margin:24px 0">Reconstructed architecture verdicts improved from 4/12 to 12/12 in isolated corrected builds. Historical governance parity was 3/12 in Phase Two; no overall competitor ranking is supported.</p><a class="btn primary" href="benchmarks.html">Explore benchmark charts and corpus</a> <a class="btn ghost" href="https://github.com/myshra777-ai/garuda/blob/main/EVIDENCE.md">Historical evidence</a></div></section>
 
-    <ul class="stats-grid reveal reveal-d1">
-      <li class="stat-card">
-        <b class="stat-val" data-count-text="11 min 32 s">11 min 32 s</b>
-        <span class="stat-lbl">to map all 11 codebases on an Intel i3 with 8 GB of RAM</span>
-      </li>
-      <li class="stat-card">
-        <b class="stat-val js-counter" data-target="939301">939,301</b>
-        <span class="stat-lbl">calls and type uses linked across 351,242 functions and types</span>
-      </li>
-      <li class="stat-card">
-        <b class="stat-val js-counter" data-target="290">290</b>
-        <span class="stat-lbl">team docs read (AGENTS.md, CLAUDE.md, ADRs, skills) and checked against code</span>
-      </li>
-      <li class="stat-card">
-        <b class="stat-val js-counter" data-prefix="Up to " data-suffix="×" data-target="278">Up to 278×</b>
-        <span class="stat-lbl">less text for an AI agent to read before editing a high-fan-in function</span>
-      </li>
-    </ul>
-
-    <div class="proof-grid reveal reveal-d2">
-      <figure class="shot-card">
-        <img src="img/proof-hub.jpg" alt="Garuda risk leaderboard ranking symbols by direct callers and transitive reach" width="1600" height="1085" loading="lazy">
-        <figcaption>Garuda's risk leaderboard on one of the audited codebases: its top symbol has 781 direct callers and reaches 14,723 symbols within three hops.</figcaption>
-      </figure>
-      <ul class="found-list">
-        <li><span class="found-who">Payments platform · Python</span><p>Its own guide states <b>&ldquo;Never call <code>session.commit()</code>&rdquo;</b>. Garuda found <b>61 functions</b> that do, each with exact file and line.</p></li>
-        <li><span class="found-who">Billing platform · Go</span><p>Three of its AGENTS.md rules are <b>broken in 60 production functions</b>. A fourth rule was verified and holds.</p></li>
-        <li><span class="found-who">Commerce platform · Python</span><p>Domain code imports the API layer <b>78 times across 56 files</b>, violating the team's written layering boundary.</p></li>
-        <li><span class="found-who">BI tool · TypeScript</span><p>One hook is called by <b>917 functions</b>. An agent needs ~273,000 tokens to trace them by reading; Garuda's brief is ~2,500 tokens.</p></li>
-      </ul>
-    </div>
-
-    <div class="effort-strip reveal reveal-d3">
-      <div><b>~6,400 engineer-hours</b><span>to map the same 11 codebases by hand (37 weeks for a team of five)</span></div>
-      <div><b>11.5 minutes with Garuda</b><span>and it re-runs incrementally on every commit so the map never drifts</span></div>
-      <div><b>36 of 42 figures exact</b><span>when re-counted with independent tools; the rest within 1% or explained</span></div>
-    </div>
-
-    <div style="margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;" class="reveal reveal-d3">
-      <a class="btn primary" href="mailto:contact@getgaruda.in?subject=Architecture%20audit%20for%20our%20repository">Get an audit of your repository</a>
-      <span style="font-size:14px;color:var(--text-2);">Same report on your code: what is riskiest to change and which of your written rules are broken.</span>
-    </div>
-  
-    <div class="repro-strip reveal">
-      <strong>Reproducibility trail:</strong> Every figure in our 12.8M LOC audit is backed by pinned repository commits, exact CLI commands, hardware/software specs, and independent recount methodology in <a href="https://github.com/myshra777-ai/garuda/blob/main/EVIDENCE.md" target="_blank" rel="noopener">EVIDENCE.md</a> and <a href="https://github.com/myshra777-ai/garuda/blob/main/docs/LIMITATIONS.md" target="_blank" rel="noopener">docs/LIMITATIONS.md</a>.
-    </div>
-  </div>
-</section>
 
 <!-- INTERACTIVE DIFF & VERDICT SIMULATOR -->
 <section id="example">
@@ -1741,29 +1688,10 @@ footer .sp { flex: 1; }
     <div class="sec-head reveal">
       <div class="sec-kicker"><span>●</span><span>Deterministic vs. Probabilistic</span></div>
       <h2>Why Garuda</h2>
-      <p class="lead">Other tools leave review comments or draw static maps. Garuda enforces your own approved rules deterministically—giving the same answer every time, with proof.</p>
+      <p class="lead">Garuda connects supported dependency analysis, approved policies, agent context and change evidence. Deterministic results require equivalent inputs, build settings and relevant persisted state.</p>
     </div>
 
-    <div class="cmp-wrap reveal reveal-d1">
-      <table class="cmp">
-        <thead>
-          <tr>
-            <th scope="col">Capability</th>
-            <th scope="col" class="g">Garuda</th>
-            <th scope="col">AI code review</th>
-            <th scope="col">Blast-radius tools</th>
-            <th scope="col">Assistant self-check</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Checks against your team's rules</th><td class="g">Yes — drafted from your docs, approved by you</td><td>Partial, via prompt instructions</td><td>No</td><td>Only if it remembers them</td></tr>
-          <tr><th scope="row">Same answer every time</th><td class="g">Yes — 100% deterministic AST &amp; policy engine</td><td>No (probabilistic)</td><td>Yes</td><td>No</td></tr>
-          <tr><th scope="row">When it runs</th><td class="g">Before &amp; after every edit, plus on the pull request</td><td>Only at the pull request</td><td>When manually run</td><td>When it decides to</td></tr>
-          <tr><th scope="row">Declares what it couldn't verify</th><td class="g">Yes — explicit 3-state epistemic honesty</td><td>Rarely</td><td>No</td><td>Rarely</td></tr>
-          <tr><th scope="row">Proof of what was checked</th><td class="g">Tamper-evident RFC 6962 Merkle receipts</td><td>PR comments</td><td>No</td><td>No</td></tr>
-          <tr><th scope="row">Where your source code goes</th><td class="g">Nowhere — runs locally on your machine</td><td>Vendor's cloud</td><td>Usually local</td><td>Model provider</td></tr>
-        </tbody>
-      </table>
+    <div class="cmp-wrap"><table class="cmp"><thead><tr><th scope="col">Engineering need</th><th scope="col">Garuda approach</th></tr></thead><tbody><tr><th scope="row">Understand consequences</th><td>Graph-visible callers, contracts and explicit coverage gaps</td></tr><tr><th scope="row">Verify approved rules</th><td>Deterministic policy checks and configurable CI enforcement</td></tr><tr><th scope="row">Preserve evidence</th><td>Receipts and versioned decision records; integrity is not semantic correctness</td></tr><tr><th scope="row">Work across agents</th><td>Open MCP interfaces and planned governed orchestration</td></tr></tbody></table>
     </div>
   </div>
 </section>
@@ -1781,13 +1709,13 @@ footer .sp { flex: 1; }
     <div class="uc-grid">
       <div class="uc-card">
         <div class="uc-kicker">01 · Full-Stack Impact</div>
-        <h3>Trace any function to production</h3>
-        <p>Edit or remove a core store function like <code>pg.store.CallPayments</code> and immediately see every backend handler, API contract, frontend screen, and live customer flow it touches.</p>
+        <h3>Trace supported dependency paths</h3>
+        <p>Edit or remove a core store function like <code>pg.store.CallPayments</code> and inspect graph-visible backend handlers, recognized contracts and available runtime evidence.</p>
       </div>
       <div class="uc-card">
         <div class="uc-kicker">02 · LLM Safe Workaround</div>
         <h3>Keep architecture stable with your LLM</h3>
-        <p>Pair Garuda with Claude, Codex, Gemini, or Cursor. Instead of guessing, your agent receives exact callers, rules, and self-repair steps to ship a non-breaking workaround.</p>
+        <p>Pair Garuda with Claude, Codex, Gemini, or Cursor. Instead of guessing, your agent receives exact callers, rules, and self-repair steps to propose a repair and independently recheck the diff; tests and review remain necessary.</p>
       </div>
       <div class="uc-card">
         <div class="uc-kicker">03 · Rollout &amp; Data Safety</div>
@@ -1815,9 +1743,9 @@ footer .sp { flex: 1; }
         <p>Give new engineers and coding agents a clean visual map of critical hubs, break points, and approved rules—replacing weeks of tribal-knowledge ramp-up.</p>
       </div>
       <div class="uc-card">
-        <div class="uc-kicker">08 · Zero Architecture &amp; LLM Drift</div>
+        <div class="uc-kicker">08 · Detect architecture drift</div>
         <h3>Cut token waste and hallucinated checks*</h3>
-        <p>Feed agents compact, compiler-verified blast-radius slices instead of full repositories, eliminating probabilistic LLM drift and unverified compliance claims.</p>
+        <p>Feed agents compact, compiler-verified blast-radius slices instead of full repositories, reducing reliance on probabilistic judgments; actual agent savings vary.</p>
       </div>
       <div class="uc-card">
         <div class="uc-kicker">09 · Cloud-Deployed Software</div>
@@ -1910,37 +1838,37 @@ footer .sp { flex: 1; }
         <span class="ec-tag">CASE 01 · ROLLOUT &amp; HARD DELETE</span>
         <h3>The 30-Lakh Rollout &amp; Irreversible Database Deletion</h3>
         <p><strong>What happened:</strong> A feature rolled out to 30 lakh (3M) customers across three cohorts. Cohorts 1 and 2 succeeded, but Cohort 3 (15,000 users) triggered an unhandled edge case that executed a <strong>hard delete</strong> on the customer coverage database. With rollout held open, active records were deleted from the primary database—leaving recovery dependent on a single retained master replica.</p>
-        <p><strong>How Garuda prevents it:</strong> Traces cohort handlers down to persistence layers, blocks unguarded hard-delete paths via fail-closed data-safety policies, and provides a safe soft-delete workaround before merge.</p>
+        <p><strong>How Garuda can help detect or block this pattern:</strong> Traces cohort handlers down to persistence layers, blocks unguarded hard-delete paths via fail-closed data-safety policies, and provides a safe soft-delete workaround before merge.</p>
       </div>
       <div class="ec-card">
         <span class="ec-tag">CASE 02 · FINANCIAL LOGIC DRIFT</span>
         <h3>The 10× Currency &amp; Unit Mismatch</h3>
         <p><strong>What happened:</strong> A pricing calculation applied a different scaling multiplier than a downstream settlement service (such as 48 Crore vs. 4.8 Crore—a 10× discrepancy), passing compilation cleanly while distorting production billing.</p>
-        <p><strong>How Garuda prevents it:</strong> Maps every downstream consumer of shared pricing helpers and surfaces conflicting team formula conventions before merge.</p>
+        <p><strong>How Garuda can help detect or block this pattern:</strong> Maps every downstream consumer of shared pricing helpers and surfaces conflicting team formula conventions before merge.</p>
       </div>
       <div class="ec-card">
         <span class="ec-tag">CASE 03 · P5 CONTRACTUAL HOLE</span>
         <h3>The Ghost API Dependency That Broke Checkout</h3>
         <p><strong>What happened:</strong> A backend cleanup renamed an internal route and dropped a response field. Backend tests stayed green, while live customer checkout screens failed silently with 404/500 errors.</p>
-        <p><strong>How Garuda prevents it:</strong> <code>garuda contract scan|diff</code> reconciles OpenAPI, Protobuf, and GraphQL specs against backend handlers and frontend calls with exact <code>file:line</code> evidence.</p>
+        <p><strong>How Garuda can help detect or block this pattern:</strong> <code>garuda contract scan|diff</code> reconciles OpenAPI, Protobuf, and GraphQL specs against backend handlers and frontend calls with exact <code>file:line</code> evidence.</p>
       </div>
       <div class="ec-card">
         <span class="ec-tag">CASE 04 · CROSS-TEAM RIPPLE</span>
         <h3>The Shared Store Refactor (<code>pg.store.CallPayments</code>)</h3>
         <p><strong>What happened:</strong> Optimizing a shared store helper altered error behavior for three upstream APIs and two background refund workers owned by teams who were never tagged on the PR.</p>
-        <p><strong>How Garuda prevents it:</strong> Reverse-AST tracing (<code>garuda pr-brief</code> + <code>services.yaml</code> + <code>CODEOWNERS</code>) identifies every impacted service and alerts owning teams automatically.</p>
+        <p><strong>How Garuda can help detect or block this pattern:</strong> Reverse-AST tracing (<code>garuda pr-brief</code> + <code>services.yaml</code> + <code>CODEOWNERS</code>) identifies every impacted service and alerts owning teams automatically.</p>
       </div>
       <div class="ec-card">
         <span class="ec-tag">CASE 05 · UNGOVERNED AI / HOTFIX</span>
         <h3>The "Quick Fix" That Bypassed Tenant Isolation</h3>
         <p><strong>What happened:</strong> Under incident pressure—or via an unguided coding agent—a handler imported the raw DB driver directly, bypassing tenant scoping, audit logs, and idempotency checks.</p>
-        <p><strong>How Garuda prevents it:</strong> Compiles written team rules (<code>CLAUDE.md</code>, ADRs, YAML policies) into a fail-closed Talon gate with an instant self-repair prompt.</p>
+        <p><strong>How Garuda can help detect or block this pattern:</strong> Compiles written team rules (<code>CLAUDE.md</code>, ADRs, YAML policies) into a fail-closed Talon gate with an instant self-repair prompt.</p>
       </div>
       <div class="ec-card">
         <span class="ec-tag">CASE 06 · P7 RUNTIME DRIFT</span>
         <h3>The Phantom Production Path</h3>
         <p><strong>What happened:</strong> Engineers refactored a handler believed to be dead code, while live partner webhooks were still routing through it in production.</p>
-        <p><strong>How Garuda prevents it:</strong> <code>garuda runtime reconcile</code> correlates live OpenTelemetry traces with static AST symbols to prove what actually executes in production.</p>
+        <p><strong>How Garuda can help detect or block this pattern:</strong> <code>garuda runtime reconcile</code> correlates live OpenTelemetry traces with static AST symbols to prove what actually executes in production.</p>
       </div>
     </div>
   </div>
@@ -1962,7 +1890,7 @@ footer .sp { flex: 1; }
     <div class="boundary-grid reveal reveal-d1" style="grid-column: 1 / -1;">
       <div class="boundary-card">
         <h3>Garuda Engine (Open Source)</h3>
-        <p>Performs 100% of source analysis locally on your machine or inside your own CI runner. Zero source code leaves your environment.</p>
+        <p>Performs 100% of source analysis locally on your machine or inside your own CI runner. Garuda Engine does not upload source; configured external agents have separate data boundaries.</p>
       </div>
       <div class="boundary-card">
         <h3>Garuda Teams (Early Access)</h3>
@@ -1987,7 +1915,7 @@ footer .sp { flex: 1; }
       </div>
       <ul class="points">
         <li><h3>Downstream owners hear immediately</h3><p>Maps touched symbols backwards to HTTP, CLI, and <code>services.yaml</code> entrypoints, then notifies <code>CODEOWNERS</code> teams whose services can break—even when none of their files were directly edited.</p></li>
-        <li><h3>Honest coverage reporting</h3><p>A green check means every changed file was analyzed. Any unverified path is stated plainly instead of passing silently.</p></li>
+        <li><h3>Honest coverage reporting</h3><p>Coverage is reported explicitly; configure strict coverage and required CI checks to block incomplete verification. Any unverified path is stated plainly instead of passing silently.</p></li>
         <li><h3>Source code never leaves your CI</h3><p>Executes inside your own GitHub Actions runner. Only symbol names, paths, and verdicts are reported—never source code.</p></li>
       </ul>
       <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;">
@@ -2097,6 +2025,7 @@ garuda pr-brief --diff main...HEAD <span class="dim"># impacted services, entryp
 
 <!-- FAQ -->
 
+<section id="resources" class="alt"><div class="wrap"><div class="sec-head"><div class="sec-kicker"><span>●</span><span>Explore Garuda</span></div><h2>Product, evidence and direction.</h2></div><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn ghost" href="platform.html">Platform</a><a class="btn ghost" href="benchmarks.html">Benchmarks</a><a class="btn ghost" href="vision.html">Vision</a><a class="btn ghost" href="roadmap.html">Roadmap</a><a class="btn ghost" href="trust.html">Trust and limitations</a><a class="btn ghost" href="pilots.html">Early access pilots</a></div></div></section>
 <section id="limitations">
   <div class="wrap">
     <div class="section-head">
@@ -2133,17 +2062,17 @@ garuda pr-brief --diff main...HEAD <span class="dim"># impacted services, entryp
     </div>
     <div class="faq-list reveal reveal-d1">
       <details><summary>Does Garuda require an AI LLM to run?</summary><div class="ans"><p>No. Garuda's core Engine, Talon Guard, Docs-to-Code verifier, and Cloud Intelligence scanner are <strong>100% deterministic and use 0 LLM tokens</strong>. They rely on compiler ASTs, call graphs, IaC parsers, and explicit policy rules. LLMs are only used by your own coding agents (Claude Code, Cursor, Codex, Gemini) or when you opt into running agents inside Garuda Harness.</p></div></details>
-      <details><summary>Does Garuda support agentic workflows and deterministic execution?</summary><div class="ans"><p>Yes. Garuda Talon enforces fail-closed pre-edit and post-edit checks on any MCP-connected agent and Git hook. For multi-agent execution, <strong>Garuda Harness</strong> orchestrates four fixed roles (Orchestrator, Coder, Tester, Reviewer) with structured cross-agent handoffs, spend caps, and mandatory deterministic Talon verification before any change can land.</p></div></details>
-      <details><summary>Does Garuda Harness require a specific AI vendor?</summary><div class="ans"><p>No. Garuda Harness is completely vendor-agnostic and BYO-Key. You can assign any mix of <strong>Claude, Gemini, OpenAI/GPT, or DeepSeek</strong> across the four fixed roles—or run all four roles on one vendor's keys. Your model API keys stay strictly on your own local machine and are never sent to Garuda servers.</p></div></details>
+      <details><summary>Does Garuda support agentic workflows and deterministic execution?</summary><div class="ans"><p>Yes. Garuda Talon enforces fail-closed pre-edit and post-edit checks on any MCP-connected agent and Git hook. For multi-agent execution, <strong>Garuda Harness</strong> orchestrates four fixed roles (Planner, Implementer, Tester, Reviewer) with structured cross-agent handoffs, spend caps, and mandatory deterministic Talon verification before any change can land.</p></div></details>
+      <details><summary>Does Garuda Harness require a specific AI vendor?</summary><div class="ans"><p>No. Harness is designed for compatible provider adapters and customer-managed credentials. Live multivendor acceptance is ongoing; credential handling depends on the selected integration.</p></div></details>
       <details><summary>Does Garuda support software built and deployed in the cloud?</summary><div class="ans"><p>Yes. Garuda works across all three domains of modern software engineering: <strong>code-heavy repositories</strong>, <strong>cloud-heavy architectures</strong>, and <strong>agentic execution</strong>. Garuda Cloud Intelligence deterministically maps application SDK calls to Terraform, CloudFormation/SAM, Serverless, Lambda handlers, Step Functions, and IAM policies—catching missing permissions, <code>Resource: "*"</code> wildcards, and 3-way drift before production.</p></div></details>
       <details><summary>Is Garuda useful for a solo developer, or only large engineering teams?</summary><div class="ans"><p>Both. Solo developers and early-stage founders use the free, Apache-2.0 Garuda Engine to stop AI agents from breaking architecture, cut redundant agent context tokens*, and generate instant onboarding briefs. Growing and enterprise engineering teams add <strong>Garuda Teams</strong>, <strong>Cloud Intelligence</strong>, and <strong>Garuda Harness</strong> for multi-repo org graphs, PR change briefs, automatic owner alerts, and audit-ready compliance reports.</p></div></details>
       <details><summary>What does Garuda do when it does not know something?</summary><div class="ans"><p>Garuda never guesses or fabricates a green pass. Every check separates verified static or runtime facts from <code>UNVERIFIED</code>, <code>OUT_OF_SCOPE</code>, or <code>INCONCLUSIVE</code> states. Whatever cannot be proven from compiler, IaC, or telemetry evidence is explicitly flagged and escalated for human review.</p></div></details>
       <details><summary>How does Garuda reduce LLM token costs and hallucinations?</summary><div class="ans"><p>Instead of letting AI agents burn context windows re-reading entire repositories and guessing dependencies, Garuda supplies compact, compiler-verified hub briefs, exact caller blast-radius slices, and active team rules—then checks the resulting diff with <strong>0 LLM tokens</strong>*. That substantially reduces redundant prompt tokens and prevents agents from claiming unverified compliance.</p></div></details>
-      <details><summary>Has Garuda been tested on real production codebases?</summary><div class="ans"><p>Yes. We ran it on 11 production open-source codebases—12.8 million lines across Go, Python, and TypeScript—on a single 8 GB Intel i3 laptop in 11 min 32 s. It read 290 team docs, flagged written rules broken in production code with file and line numbers, and matched independent tool recounts exactly or within 1%.</p></div></details>
+      <details><summary>Has Garuda been tested on real production codebases?</summary><div class="ans"><p>Yes. December Run 4 reported 13.4 million lines across 12 frozen repositories, with 36/36 repeatable graph builds and 130/130 selected labeled violations. See the <a href="benchmarks.html">benchmark report</a> for scope and unresolved results.</p></div></details>
       <details><summary>How is this different from open-source blast-radius tools?</summary><div class="ans"><p>Blast radius is one input to Garuda, not the whole product. Garuda adds your team's approved rules, pre-edit and post-edit verdicts, 0.0–1.0 multi-team formula weights, explicit 3-state epistemic reporting, and RFC 6962 Merkle receipts.</p></div></details>
-      <details><summary>Why not just ask my AI assistant to check its own code?</summary><div class="ans"><p>Asking the model to grade its own work is non-deterministic: it can skip a rule, hallucinate compliance, or change its answer on the next run. Garuda executes deterministic compiler-grade checks outside the assistant so the same diff always gets the same verdict.</p></div></details>
+      <details><summary>Why not just ask my AI assistant to check its own code?</summary><div class="ans"><p>Asking the model to grade its own work is non-deterministic: it can skip a rule, hallucinate compliance, or change its answer on the next run. Garuda executes deterministic compiler-grade checks outside the assistant under equivalent code, build, policy and persisted-state inputs.</p></div></details>
       <details><summary>How does Garuda learn our architecture and rules?</summary><div class="ans"><p>It reads your AST, ADRs, design specs, and existing agent rules, then drafts an editable Base Rulebook via <code>garuda rulebook generate</code>. A human on your team reviews and approves it before anything is enforced.</p></div></details>
-      <details><summary>Does my source code leave my machine?</summary><div class="ans"><p>With the open-source engine, never. Everything runs locally with telemetry off by default. With Garuda Teams, analysis runs inside your own GitHub Actions runner and only symbol metadata and verdicts leave CI—never file contents.</p></div></details>
+      <details><summary>Does my source code leave my machine?</summary><div class="ans"><p>Garuda Engine does not upload source for local deterministic analysis. Configured external agents have separate provider data boundaries. Everything runs locally with telemetry off by default. With Garuda Teams, analysis runs inside your own GitHub Actions runner and only symbol metadata and verdicts leave CI—never file contents.</p></div></details>
       <details><summary>Which languages and AI assistants are supported?</summary><div class="ans"><p>Go is analyzed with the compiler's own type checker (<code>go/types</code>). Python and TypeScript (including monorepos) are supported; Java is in beta. Works with Claude Code, Cursor, Codex, Windsurf, VS Code, Gemini CLI, and any MCP client over stdio or HTTP/OAuth 2.1 on macOS, Linux, and Windows.</p></div></details>
       <details><summary>Is Garuda free? What is paid?</summary><div class="ans"><p>The Garuda engine, CLI (including <code>garuda pr-brief</code>, <code>garuda history</code>, <code>garuda brief</code>, and PDF reports), 60-tool MCP server, and local 10-surface dashboard are free and open source under Apache-2.0. Garuda Teams (early access, free for design partners) and Garuda Harness (in development) unlock with offline Ed25519 access keys.</p></div></details>
     </div>
