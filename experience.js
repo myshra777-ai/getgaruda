@@ -323,7 +323,7 @@ const DATA = {
 };
 function transition(state,action,scenario){
   if(action==="reset")return {phase:"context",recorded:false,agent:0,checkpoint:false,revision:0};
-  if(action==="propose"&&state.phase==="context")return {...state,phase:"blocked",revision:state.revision+1};
+  if(action==="propose"&&state.phase==="context")return {...state,phase:"blocked",revision:state.revision+1,checkpoint:false};
   if(action==="repair"&&state.phase==="blocked")return {...state,phase:scenario.review?"review":"allowed",revision:state.revision+1,checkpoint:false};
   if(action==="record"&&state.phase==="allowed"&&!state.recorded)return {...state,recorded:true};
   if(action==="checkpoint"&&state.agent<3&&!state.checkpoint)return {...state,checkpoint:true};
