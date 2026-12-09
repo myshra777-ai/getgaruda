@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test Ledger | Garuda</title>
+<meta name="description" content="Append-only evidence record for completed Garuda tests and engineering corrections.">
+<link rel="canonical" href="https://getgaruda.in/journal/tests.html">
+<link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="../experience.css">
+<link rel="alternate" type="application/rss+xml" title="Garuda Engineering Notes" href="https://getgaruda.in/journal/engineering.xml"><link rel="alternate" type="application/rss+xml" title="Garuda Release Notes" href="https://getgaruda.in/journal/releases.xml">
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary"><a class="brand" href="../index.html">GARUDA<span> / ENGINEERING</span></a><div class="nav-links"><a href="../benchmarks.html">Research</a><a href="index.html">Journal</a><a href="tests.html">Test ledger</a><a href="releases.html">Releases</a></div></nav>
+<main class="experience" id="main">
+<p class="tag">Research and test completion record</p>
+<h1>Test Ledger</h1>
+<p class="lead">Completed checks and the fixes they drove. Each entry says what was tested, the revision and method when known, and what the evidence does not establish.</p>
+<article class="card" id="architecture-diff-scoping">
+<p><time datetime="2026-12-09">9 December 2026</time> · Merged regression follow-up</p>
+<h2>Old debt versus a new architecture violation</h2>
+<dl><dt>Tested changes</dt><dd>An unrelated edit with a baseline violation, and changes introducing forbidden calls or imports; see the PR for individual cases and fixes.</dd>
+<dt>Revision and result</dt><dd><a href="https://github.com/myshra777-ai/garuda/pull/159">PR #159</a> records the earlier behavior against the frozen benchmark base including <code>b44e828</code> and documents the corrected handling on the patched source. The unrelated edit was incorrectly blocked before the fix; a new forbidden call still counts after the fix.</dd>
+<dt>Reproduce or inspect</dt><dd><a href="https://github.com/myshra777-ai/garuda/pull/159/files">Patch and regression changes</a>; <a href="2026-12-09-architecture-debt.html">two-change verification procedure</a>.</dd>
+<dt>Limits</dt><dd>Selected diff-scoping cases only. This is not a complete policy accuracy result, broad timing comparison, or proof that the fix ships in a stable release.</dd></dl>
+</article>
+<p><a href="../benchmarks.html">Research archive and frozen corpus</a> · <a href="index.html">Engineering Journal</a></p>
+</main>
+<footer><a href="../index.html">Home</a> · <a href="../trust.html">Trust and limitations</a> · <a href="https://github.com/myshra777-ai/garuda">Open-source Engine</a></footer>
+</body>
+</html>
