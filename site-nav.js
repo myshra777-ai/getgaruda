@@ -1,0 +1,1 @@
+(()=>{"use strict";const b=document.getElementById("menu-toggle"),n=document.getElementById("nav-links");if(!b||!n)return;b.addEventListener("click",()=>{b.setAttribute("aria-expanded",String(n.classList.toggle("open")))});n.addEventListener("click",e=>{if(e.target.closest("a")){n.classList.remove("open");b.setAttribute("aria-expanded","false")}});})();
