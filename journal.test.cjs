@@ -16,10 +16,13 @@ function localTarget(source, href) {
   }
 }
 
-test("desktop and mobile homepage menus and Research link to the journal", () => {
-  assert.equal(Array.from(read("index.html").matchAll(/href="journal\/">Journal</g)).length, 2);
-  assert.match(read("benchmarks.html"), /href="journal\/">Journal</);
-  localTarget("index.html", "journal/");
+test("homepage and Research footers link to the journal", () => {
+  for (const page of ["index.html", "benchmarks.html"]) {
+    const footer = read(page).match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/);
+    assert.ok(footer, page + " has no footer");
+    assert.match(footer[1], /href="journal\/">Journal</);
+    localTarget(page, "journal/");
+  }
 });
 
 test("journal descriptions, styles, navigation, article links, and fragments resolve", () => {
