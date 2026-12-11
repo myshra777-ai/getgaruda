@@ -6,6 +6,7 @@
 <description>Weekly developer notes on what changed, why it matters, and how to verify it.</description>
 <language>en</language>
 <atom:link href="https://getgaruda.in/journal/engineering.xml" rel="self" type="application/rss+xml" />
+<item><title>What an incomplete code graph should tell you</title><link>https://getgaruda.in/journal/2026-12-11-incomplete-graphs.html</link><guid isPermaLink="true">https://getgaruda.in/journal/2026-12-11-incomplete-graphs.html</guid><pubDate>Fri, 11 Dec 2026 11:00:00 GMT</pubDate><description>An offline Go regression, two known-input checks, and what still needs a fresh test.</description></item>
 <item><title>Don't make a clean PR pay for old debt</title><link>https://getgaruda.in/journal/2026-12-09-architecture-debt.html</link><guid isPermaLink="true">https://getgaruda.in/journal/2026-12-09-architecture-debt.html</guid><pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate><description>The first issue explains how Garuda separates existing architecture violations from changes introduced by a pull request.</description></item>
 </channel>
 </rss>
