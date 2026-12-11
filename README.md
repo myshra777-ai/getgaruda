@@ -10,7 +10,9 @@ Garuda checks every change your AI coding assistant makes against your system an
 | :--- | :--- |
 | `index.html` | Homepage (existing self-contained styles and script, product lab navigation) |
 | `demo.html`, `use-cases.html` | Local fictional dashboard and eight interactive scenarios |
-| `platform.html`, `vision.html`, `benchmarks.html` | Interactive product architecture, continuity and research explorer |
+| `platform.html`, `vision.html` | Interactive product architecture and continuity |
+| `benchmarks.html` | Dated, scoped results with research access request |
+| `docs.html`, `pricing.html`, `request.html` | Documentation hub, published price models and email-based quote/evidence request |
 | `experience.js`, `experience.css` | Dependency-free interaction and visual styles |
 | `experience-data.json`, `experience.test.cjs` | Fixture source and Node state-machine tests |
 | `WEBSITE_BLUEPRINT.md` | Information architecture, launch plan, evidence boundaries |
@@ -26,7 +28,7 @@ There is no build step. GitHub Pages serves the `main` branch as it is.
 2. Run `node --test experience.test.cjs` (Node 18+), then `python3 -m http.server 8000` and open `http://localhost:8000`.
 3. Review homepage, mock actions, mobile navigation, all charts and links. Merge only after approval.
 
-The product lab is fictional and has no live backend. See [website blueprint](WEBSITE_BLUEPRINT.md). If fixture data changes, update the embedded DATA in experience.js and run the matching-data test.
+The product lab is fictional and has no live backend. Quote and evidence request forms prepare an email for the visitor to send; no server-side collection or automatic access is implemented. Vendor pricing checked 11 December 2026 must be refreshed before launch. Final fresh-corpus benchmark results must be added only after the matched runs and release verification; keep full research records separately. See [website blueprint](WEBSITE_BLUEPRINT.md). If fixture data changes, update the embedded DATA in experience.js and run the matching-data test.
 
 Two settings near the top of the page's `<script>` control the contact buttons:
 
