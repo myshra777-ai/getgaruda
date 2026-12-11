@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Garuda Release Notes</title>
+<link>https://getgaruda.in/journal/releases.html</link>
+<description>Published Garuda release notes with stable and opt-in preview builds marked separately.</description>
+<language>en</language>
+<atom:link href="https://getgaruda.in/journal/releases.xml" rel="self" type="application/rss+xml" />
+<item><title>Engine v2.0.0-rc.1 (pre-release)</title><link>https://getgaruda.in/journal/releases.html#v2-0-0-rc-1</link><guid isPermaLink="true">https://getgaruda.in/journal/releases.html#v2-0-0-rc-1</guid><pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate><description>An opt-in public release candidate, not stable 2.0.</description></item>
+<item><title>Engine v1.9.16 (stable)</title><link>https://getgaruda.in/journal/releases.html#v1-9-16</link><guid isPermaLink="true">https://getgaruda.in/journal/releases.html#v1-9-16</guid><pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate><description>Initial archive entry for the stable Engine release.</description></item>
+</channel>
+</rss>

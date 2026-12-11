@@ -17,6 +17,7 @@ Garuda checks every change your AI coding assistant makes against your system an
 | `experience-data.json`, `experience.test.cjs` | Fixture source and Node state-machine tests |
 | `WEBSITE_BLUEPRINT.md` | Information architecture, launch plan, evidence boundaries |
 | `img/` | Logo mark, favicon and the social preview image |
+| `journal/` | Engineering notes, test ledger, and release notes with independent RSS feeds |
 | `CNAME` | Custom domain for GitHub Pages. Don't delete it |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
@@ -42,3 +43,10 @@ Two settings near the top of the page's `<script>` control the contact buttons:
 - Security reports: see [SECURITY.md](https://github.com/myshra777-ai/garuda/blob/main/SECURITY.md) in the main repository
 
 Site content © 2026 Garuda. The Garuda engine is open source under Apache-2.0.
+
+## Maintaining the journal
+
+- Add each dated weekly edition under `journal/`, then link it from `journal/index.html` and prepend it to `journal/engineering.xml` with a permanent link and the publication date.
+- Add dated test completion entries and explicit corrections to `journal/tests.html`. Preserve original results and include revisions, fixtures/method, observed outcomes, known limitations, and public verification links. Do not promote private logs or unverified numbers.
+- Add only published tags to `journal/releases.html` and `journal/releases.xml`; keep stable and candidate builds clearly distinct. Link the official release, tested platform/upgrade scope when available, and relevant caveats. Do not publish a release to create a newsletter issue.
+- Run `node --test experience.test.cjs journal.test.cjs` and preview the homepage, Research → Journal, and both feeds before requesting review. Do not collect emails without an approved opt-in provider, consent language, and unsubscribe flow.
