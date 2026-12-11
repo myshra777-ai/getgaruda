@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Garuda — Software Intelligence &amp; Change Control</title>
+<title>Garuda — Understand every system. Govern every change.</title>
 <meta name="description" content="AI writes the code. Garuda governs the change. Every AI-written change is checked against your system and your team's rules, before and after the edit, on your machine, with cryptographic RFC 6962 proof. Reported December benchmark: 13.4 million lines across 12 frozen repositories.">
 <meta name="theme-color" content="#F7F7F3">
 <link rel="icon" href="img/favicon.png">
@@ -20,20 +20,20 @@
    Zero neon · Zero rainbow gradients · Precision hairline geometry
    ========================================================================== */
 :root {
-  --bg: #F7F7F3;
-  --bg-2: #F0F0EA;
-  --surface: #FFFFFF;
-  --surface-solid: #FFFFFF;
-  --surface-2: #F4F4EE;
+  --bg: #F5F0E6;
+  --bg-2: #EAE2D4;
+  --surface: #FFFDF7;
+  --surface-solid: #FFFDF7;
+  --surface-2: #F2EBDF;
   --surface-hover: #EFEFE8;
-  --wire: #E7E7E1;
-  --wire-2: #CECEC5;
-  --ink: #191B19;
+  --wire: #DED5C5;
+  --wire-2: #C6BCA9;
+  --ink: #242820;
   --text-2: #4A4D48;
   --muted: #767A72;
 
   /* Restrained Dashboard Semantic Accents (zero neon) */
-  --accent: #191B19;
+  --accent: #304B3B;
   --accent-ink: #FFFFFF;
   --accent-soft: #F0F0EA;
 
@@ -1235,27 +1235,19 @@ footer .sp { flex: 1; }
       <span class="brand-mark-wrap"><img src="img/mark.png" alt="Garuda" width="20" height="15"></span>
       <span>Garuda</span>
     </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#walkthrough">Walkthrough</a>
-      <a href="benchmarks.html">Benchmarks</a> <a href="journal/">Journal</a>
-      <a href="demo.html">Product lab</a><a href="use-cases.html">Use cases</a>
-      <a href="vision.html">Vision</a>
-      <a href="platform.html">Platform</a>
-      <a href="#start">Install</a>
-      <a href="roadmap.html">Roadmap</a>
-    </nav>
+    <nav class="nav-links" aria-label="Primary"><a href="platform.html">Platform</a><a href="demo.html">Product lab</a><a href="use-cases.html">Use cases</a><a href="benchmarks.html">Results</a><a href="docs.html">Docs</a><a href="pricing.html">Pricing</a></nav>
     <span class="sp"></span>
     <div class="nav-actions">
       <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark or light theme" title="Switch Warm Paper Light / Obsidian Graphite Dark">☾</button>
       <a class="btn ghost sm gh-link" href="https://github.com/myshra777-ai/garuda" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn primary sm js-call" href="#talk">Book a demo</a>
+      <a class="btn primary sm" href="request.html?type=quote">Get a quote</a>
       <button class="icon-btn mobile-toggle" id="mobile-toggle" type="button" aria-label="Open navigation menu">☰</button>
     </div>
   </div>
 </header>
 
 <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
-  <a href="#platform">The Garuda Platform</a>
+  <a href="pricing.html">Pricing &amp; value</a><a href="docs.html">Documentation</a><a href="request.html?type=quote">Get a quote</a><a href="#platform">The Garuda Platform</a>
   <a href="#knowledge">Living Knowledge Base</a>
   <a href="#walkthrough">49s Dashboard Walkthrough</a>
   <a href="benchmarks.html">Benchmarks</a> <a href="journal/">Journal</a>
@@ -1276,13 +1268,13 @@ footer .sp { flex: 1; }
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap">
     <div class="reveal in">
-      <div class="eyebrow"><span class="pulse-dot"></span><span>Open-source Engine · Next platform release in preparation</span></div>
-      <h1>AI writes the code.<br><span class="grad">Keep control of the system.</span></h1>
-      <p class="lead"><strong>Garuda is building the governance and continuity layer for AI-written software. Understand what a change affects, verify it against approved rules, and carry engineering context between compatible agents.</strong> Verify supported code changes against your architecture and policies, with zero LLM tokens for deterministic checks, explicit evidence coverage and tamper-evident receipts. Commercial cloud and agent workflows have separate availability.</p>
+      <div class="eyebrow"><span class="pulse-dot"></span><span>Free open-source Engine · Commercial design partnerships</span></div>
+      <h1>Understand every system.<br><span class="grad">Govern every change.</span></h1>
+      <p class="lead"><strong>Give your engineers and AI agents the same reliable understanding of your software.</strong> Map your code, see what changes affect, verify approved architecture rules and retain evidence — with zero LLM tokens for supported deterministic checks.</p>
       <div class="ctas">
-        <a class="btn primary" href="demo.html">Explore interactive product lab →</a><a class="btn ghost" href="#walkthrough" id="hero-watch-btn">Watch 49s walkthrough</a>
-        <a class="btn ghost" href="#start">Try it free</a>
-        <a class="btn ghost js-call" href="#talk">Book a demo</a>
+        <a class="btn primary" href="#start">Start free →</a><a class="btn ghost" href="demo.html">Try the interactive product lab</a><a class="btn ghost" href="#walkthrough" id="hero-watch-btn">Watch 49s walkthrough</a>
+        <a class="btn ghost" href="benchmarks.html">See measured results</a>
+        <a class="btn ghost" href="request.html?type=quote">Talk to sales</a>
       </div>
       <div class="works">
         <span>Native hooks for</span>
@@ -1630,12 +1622,12 @@ footer .sp { flex: 1; }
   </div>
 </section>
 
-<section id="proof" class="alt"><div class="wrap"><div class="sec-head"><div class="sec-kicker"><span>●</span><span>December 2026 · interim benchmark</span></div><h2>13.4 million lines. 12 frozen production repositories.</h2><p class="lead">Reported original Run 4, Codex and Antigravity research. AGY-2 corrected four failing JavaScript fixtures and reported 36/36 graph builds, 130/130 selected labels, 12/12 architecture states and 9/9 Talon scenarios. Main changes merged; final merged acceptance and stable distribution remain separate gates.</p></div><ul class="stats-grid"><li class="stat-card"><b class="stat-val">36/36</b><span class="stat-lbl">Repeatable graph builds in each verification phase</span></li><li class="stat-card"><b class="stat-val">130/130</b><span class="stat-lbl">Selected labeled violations detected</span></li><li class="stat-card"><b class="stat-val">1,014,304</b><span class="stat-lbl">Run 4 graph edges</span></li><li class="stat-card"><b class="stat-val">4 min 10 s</b><span class="stat-lbl">Run 4 total indexing time</span></li></ul><p style="margin:24px 0">Reconstructed architecture verdicts improved from 4/12 to 12/12 in isolated corrected builds. Historical governance parity was 3/12 in Phase Two; no overall competitor ranking is supported.</p><a class="btn primary" href="benchmarks.html">Explore benchmark charts and corpus</a> <a class="btn ghost" href="https://github.com/myshra777-ai/garuda/blob/main/EVIDENCE.md">Historical evidence</a></div></section>
+<section id="proof" class="alt"><div class="wrap"><div class="sec-head"><div class="sec-kicker"><span>●</span><span>Measured engineering evidence</span></div><h2>Confidence backed by real measurements.</h2><p class="lead">December 2026 research on frozen production repositories and scoped engineering tests.</p></div><ul class="stats-grid"><li class="stat-card"><b class="stat-val">13.4M</b><span class="stat-lbl">Reported lines across 12 production repositories</span></li><li class="stat-card"><b class="stat-val">36/36</b><span class="stat-lbl">Matching normalized graph fingerprints in recorded batch</span></li><li class="stat-card"><b class="stat-val">100%</b><span class="stat-lbl">F1 on 64 known architecture fixtures · development candidate</span></li><li class="stat-card"><b class="stat-val">35/35</b><span class="stat-lbl">Known retrieval facts · development candidate</span></li></ul><p style="margin:24px 0;font-size:13px">Maintainer-led scoped measurements, not universal accuracy or a stable release guarantee. <a href="https://github.com/myshra777-ai/garuda/blob/main/docs/benchmarks/DECEMBER_2026_UPDATE.md">Method and source revisions</a>.</p><a class="btn primary" href="benchmarks.html">Explore measured results</a> <a class="btn ghost" href="request.html?type=evidence">Request raw evidence</a></div></section>
 
 
 <section id="continuity"><div class="wrap"><div class="sec-head"><div class="sec-kicker"><span>●</span><span>Model-independent engineering context</span></div><h2>The context is bound to the graph, not to the model.</h2><p class="lead">Claude Code can implement on Monday. Codex can review on Tuesday. Cursor can repair on Wednesday. Gemini or Antigravity can verify the next change. Authorized clients retrieve graph-derived facts, approved rules and recorded evidence at equivalent revisions and settings, not another model's private conversation.</p></div><div class="platform-grid"><a class="platform-card" style="display:block;text-decoration:none" href="demo.html?scenario=handoff"><div class="platform-verbs">01 / Implement</div><h3>Claude Code</h3><p>Inspect the shared illustrative task →</p></a><a class="platform-card" style="display:block;text-decoration:none" href="demo.html?scenario=handoff"><div class="platform-verbs">02 / Review</div><h3>Codex</h3><p>Inspect the shared illustrative task →</p></a><a class="platform-card" style="display:block;text-decoration:none" href="demo.html?scenario=handoff"><div class="platform-verbs">03 / Repair</div><h3>Cursor</h3><p>Inspect the shared illustrative task →</p></a><a class="platform-card" style="display:block;text-decoration:none" href="demo.html?scenario=handoff"><div class="platform-verbs">04 / Verify</div><h3>Gemini / Antigravity</h3><p>Inspect the shared illustrative task →</p></a></div><p style="margin:22px 0">Engine provides persisted task/checkpoint operations. Harness adds portable execution manifests; integrated production recovery remains an acceptance gate. The sequence above is illustrative.</p><a class="btn primary" href="demo.html?scenario=handoff">Try cross-agent handoff</a> <a class="btn ghost" href="vision.html">Explore the long-term vision</a></div></section>
 <section id="product-lab" class="alt"><div class="wrap"><div class="sec-head"><div class="sec-kicker"><span>●</span><span>Try it without installing</span></div><h2>Operate a fictional Garuda control room.</h2><p class="lead">Choose a change, inspect dependencies, trigger a BLOCK, examine the repair and record a mock receipt. Explore seven dashboard views and eight scenarios. No source upload, backend or model call is required for this simulation.</p></div><div class="platform-grid"><a class="platform-card" href="demo.html?scenario=payment"><h3>Architecture boundaries</h3><p>Inspect the payment service graph and a blocked direct DB call.</p></a><a class="platform-card" href="demo.html?scenario=formula"><h3>Business definitions</h3><p>Compare competing example loss-ratio formulas.</p></a><a class="platform-card" href="demo.html?scenario=cloud"><h3>Code-to-cloud impact</h3><p>Inspect a synthetic AWS change with review required.</p></a><a class="platform-card" href="demo.html?scenario=revive"><h3>Build vs. revive</h3><p>Explore a planned decision-memory workflow.</p></a></div><p style="margin-top:22px"><a class="btn primary" href="demo.html">Open interactive dashboard →</a> <a class="btn ghost" href="use-cases.html">Explore all scenarios</a></p><p style="font-size:13px;margin-top:12px">Mock only: fictional data, illustrative verdicts and no actual cryptographic verification.</p></div></section>
-<section id="launch"><div class="wrap"><div class="sec-head"><div class="sec-kicker"><span>●</span><span>Next chapter / stay tuned</span></div><h2>A new Garuda platform is taking shape.</h2><p class="lead">The free Engine is available now. Expanded JavaScript and portable MCP improvements are merged in development. We are completing integrated release acceptance, commercial security and recovery, followed by separate public and investor research publications. No date or general availability promise yet.</p></div><a class="btn primary" href="pilots.html">Discuss early access</a> <a class="btn ghost" href="https://github.com/myshra777-ai/garuda/releases">Follow releases</a> <a class="btn ghost" href="roadmap.html">See acceptance gates</a></div></section>
+<section id="launch"><div class="wrap"><div class="sec-head"><div class="sec-kicker"><span>●</span><span>Value for every team</span></div><h2>Start free. Scale with the right tools.</h2><p class="lead">Garuda Engine is Apache-2.0 and has no licence fee. Discuss tailored commercial access for your engineering organisation.</p></div><div class="platform-grid"><article class="platform-card"><div class="platform-verbs">Free / open source</div><h3>$0 Engine licence</h3><p>Local graph intelligence, rules and change evidence. Infrastructure and optional model costs are separate.</p><a href="#start">Start now →</a></article><article class="platform-card"><div class="platform-verbs">Commercial / by request</div><h3>Get a team quote</h3><p>Discuss Teams and Harness design-partner access and deployment requirements.</p><a href="request.html?type=quote">Contact us →</a></article><article class="platform-card"><div class="platform-verbs">Transparent cost models</div><h3>Compare your stack</h3><p>See published licence and usage-based prices, and model your monthly spend.</p><a href="pricing.html">Explore pricing →</a></article></div></div></section>
 
 <!-- INTERACTIVE DIFF & VERDICT SIMULATOR -->
 <section id="example">
@@ -1706,8 +1698,8 @@ footer .sp { flex: 1; }
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow"><span>What You Can Do With Garuda</span></div>
-      <h2>Know what breaks—from store function to production user—before you merge.</h2>
-      <p class="lead">Traditional linters, unit tests, and diff-only AI reviewers check isolated files. Garuda maps the full chain and pairs with your LLM of choice to propose a safe, non-breaking architectural workaround.</p>
+      <h2>Understand what a change can affect before you merge.</h2>
+      <p class="lead">Garuda complements linters, tests and AI reviewers with graph-derived dependency context, approved rules and independent change checks.</p>
     </div>
 
     <div class="uc-grid">
@@ -2030,34 +2022,8 @@ garuda pr-brief --diff main...HEAD <span class="dim"># impacted services, entryp
 
 <!-- FAQ -->
 
-<section id="resources" class="alt"><div class="wrap"><div class="sec-head"><div class="sec-kicker"><span>●</span><span>Explore Garuda</span></div><h2>Product, evidence and direction.</h2></div><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn ghost" href="demo.html">Interactive product lab</a><a class="btn ghost" href="use-cases.html">Scenario explorer</a><a class="btn ghost" href="platform.html">Platform</a><a class="btn ghost" href="benchmarks.html">Research and corpus</a><a class="btn ghost" href="vision.html">Vision</a><a class="btn ghost" href="roadmap.html">Roadmap</a><a class="btn ghost" href="trust.html">Trust and limitations</a><a class="btn ghost" href="pilots.html">Early access pilots</a></div></div></section>
-<section id="limitations">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow"><span>Epistemic Honesty</span></div>
-      <h2>What Garuda can—and cannot—guarantee.</h2>
-      <p class="lead">Credible change control is explicit about its boundaries. Garuda reports coverage gaps and unknowns instead of pretending an incomplete check is safe.</p>
-    </div>
-    <div class="ec-grid">
-      <div class="ec-card">
-        <h3>Code &amp; Impact Boundaries</h3>
-        <p>Go has compiler-backed <code>go/types</code> analysis; Python and TypeScript/JS use static AST/import indexing. Dynamic dispatch, reflection, or unindexed services may remain unresolved and are surfaced as coverage gaps.</p>
-      </div>
-      <div class="ec-card">
-        <h3>Contracts &amp; Runtime Telemetry</h3>
-        <p><code>P5</code> contract extraction uses recognizable route/client patterns, not every dynamic SDK. <code>P7</code> reconciles supplied OTLP/JSON traces and is not an always-on production APM agent.</p>
-      </div>
-      <div class="ec-card">
-        <h3>AI Repairs &amp; Human Review</h3>
-        <p>Garuda gives your LLM a grounded repair brief and rechecks the diff, but does not independently guarantee business behavior without automated tests and human sign-off.</p>
-      </div>
-      <div class="ec-card">
-        <h3>Hooks, CI &amp; Merkle Proofs</h3>
-        <p>Local hooks can be bypassed; required CI status checks are the real merge gate. The RFC 6962 ledger proves integrity of recorded evidence—not perfection of every analysis.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="resources" class="alt"><div class="wrap"><div class="sec-head"><div class="sec-kicker"><span>●</span><span>Explore Garuda</span></div><h2>Product, evidence and direction.</h2></div><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn ghost" href="demo.html">Interactive product lab</a><a class="btn ghost" href="use-cases.html">Scenario explorer</a><a class="btn ghost" href="platform.html">Platform</a><a class="btn ghost" href="benchmarks.html">Measured results</a><a class="btn ghost" href="docs.html">Documentation</a><a class="btn ghost" href="pricing.html">Pricing &amp; value</a><a class="btn ghost" href="request.html?type=evidence">Request raw evidence</a><a class="btn ghost" href="vision.html">Vision</a><a class="btn ghost" href="roadmap.html">Roadmap</a><a class="btn ghost" href="trust.html">Trust and limitations</a><a class="btn ghost" href="pilots.html">Early access pilots</a></div></div></section>
+<section id="limitations"><div class="wrap"><div class="sec-head"><div class="sec-kicker"><span>●</span><span>Built for trust</span></div><h2>Evidence you can inspect.</h2><p class="lead">Understand what was checked, what the evidence covers and how your team can verify it. Use Garuda alongside your tests, reviews and specialist security tools.</p></div><a class="btn ghost" href="trust.html">Trust and supported scope</a><a class="btn ghost" href="docs.html">Technical documentation</a></div></section>
 
 <section id="faq" class="alt">
   <div class="wrap">
