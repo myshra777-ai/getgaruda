@@ -1227,13 +1227,13 @@ footer .sp { flex: 1; }
 </style>
 </head>
 <body>
-<div class="scroll-progress" id="scroll-progress"></div>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Garuda home">
-      <span class="brand-mark-wrap"><img src="img/mark.png" alt="Garuda" width="20" height="15"></span>
-      <span>Garuda</span>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Garuda home">
+      <img src="img/mark.png" alt="">
+      <span>GARUDA <small>ENGINEERING INTELLIGENCE</small></span>
     </a>
     <nav class="nav-links" aria-label="Primary"><a href="platform.html">Platform</a><a href="demo.html">Product lab</a><a href="use-cases.html">Use cases</a><a href="benchmarks.html">Results</a><a href="docs.html">Docs</a><a href="pricing.html">Pricing</a></nav>
     <span class="sp"></span>
@@ -1292,317 +1292,166 @@ footer .sp { flex: 1; }
           <span class="trace-dots"><span></span><span></span><span></span></span>
           <span>payment/handler.go · AI edit</span>
         </div>
-        <div class="trace-controls">
-          <span class="verdict-pill" id="verdict" aria-live="polite"><i></i><span id="verdict-text">CONTEXT</span></span>
-          <button class="ctrl-btn" id="trace-pause-btn" type="button" style="height:26px;padding:0 9px;font-size:11px;" aria-label="Pause or resume trace animation">Pause</button>
+        <div class="hero-note" aria-label="Product properties">
+          <span>Local-first Engine</span>
+          <span>Apache-2.0</span>
+          <span>Deterministic checks</span>
+          <span>Evidence-backed results</span>
         </div>
       </div>
-      <svg class="trace-svg" viewBox="0 0 640 360" role="img" aria-labelledby="trace-title">
-        <title id="trace-title">Four-step AST blast-radius and policy gate diagram for payment/handler.go</title>
-        <g class="caller">
-          <path class="edge" d="M178 58 C 220 58, 220 160, 252 168"/>
-          <path class="flow" stroke="var(--ink)" stroke-opacity="0.35" d="M178 58 C 220 58, 220 160, 252 168"/>
-          <path class="edge" d="M178 180 L 252 180"/>
-          <path class="flow" stroke="var(--ink)" stroke-opacity="0.35" d="M178 180 L 252 180"/>
-          <path class="edge" d="M178 302 C 220 302, 220 200, 252 192"/>
-          <path class="flow" stroke="var(--ink)" stroke-opacity="0.35" d="M178 302 C 220 302, 220 200, 252 192"/>
-        </g>
-        <path class="edge e-repo" d="M412 168 C 432 168, 432 96, 452 92"/>
-        <path class="flow f-repo" stroke="var(--emerald)" d="M412 168 C 432 168, 432 96, 452 92"/>
-        <path class="edge" d="M542 118 L 542 242"/>
-        <path class="edge e-direct v-2" d="M412 194 C 432 194, 432 266, 452 270"/>
 
-        <g class="node"><rect x="18" y="32" width="160" height="52" rx="10"/><text class="k" x="34" y="53">CALLER</text><text class="n" x="34" y="73">Checkout API</text></g>
-        <g class="node"><rect x="18" y="154" width="160" height="52" rx="10"/><text class="k" x="34" y="175">CALLER</text><text class="n" x="34" y="195">Billing jobs</text></g>
-        <g class="node"><rect x="18" y="276" width="160" height="52" rx="10"/><text class="k" x="34" y="297">CALLER</text><text class="n" x="34" y="317">Refund worker</text></g>
-        <g class="node n-handler"><rect x="252" y="148" width="160" height="64" rx="10"/><text class="k" x="268" y="172">CHANGED BY AI</text><text class="n" x="268" y="194">Payment handler</text></g>
-        <g class="node n-repo"><rect x="452" y="66" width="180" height="52" rx="10"/><text class="k" x="468" y="87">APPROVED PATH</text><text class="n" x="468" y="107">Payment repository</text></g>
-        <g class="node n-db"><rect x="452" y="242" width="180" height="52" rx="10"/><text class="k" x="468" y="263">STORAGE</text><text class="n" x="468" y="283">Database</text></g>
-
-        <g class="v-1"><rect x="240" y="102" width="184" height="30" rx="8" fill="rgba(129,140,248,0.16)" stroke="var(--ink)" stroke-opacity="0.35" stroke-opacity="0.65"/><text class="lbl" x="253" y="122" fill="var(--indigo)">3 callers · tier HIGH</text></g>
-        <g class="v-1"><text class="lbl" x="238" y="248" fill="var(--muted)">Rule: payment code uses</text><text class="lbl" x="238" y="264" fill="var(--muted)">repository, never raw SQL</text></g>
-        <g class="v-2"><rect x="234" y="282" width="210" height="46" rx="8" fill="var(--crimson-soft)" stroke="var(--crimson-wire)"/><text class="lbl" x="246" y="301" fill="var(--crimson)">BLOCK · direct SQL bypass</text><text class="lbl" x="246" y="318" fill="var(--crimson)">fix: use h.repo.RecordCharge</text></g>
-        <g class="v-3"><rect x="234" y="282" width="210" height="46" rx="8" fill="rgba(16,185,129,0.16)" stroke="var(--emerald)" stroke-opacity="0.75"/><text class="lbl" x="246" y="301" fill="var(--emerald)">ALLOW · re-verified</text><text class="lbl" x="246" y="318" fill="var(--emerald)">0 net-new violations</text></g>
-        <g class="v-4"><rect x="452" y="302" width="180" height="44" rx="8" fill="var(--surface-2)" stroke="var(--wire-2)"/><text class="lbl" x="464" y="320" fill="var(--ink)">RFC 6962 Sealed</text><text class="lbl" x="464" y="336" fill="var(--text-2)">f7d109f6…2559</text></g>
-      </svg>
-      <ol class="trace-steps" aria-label="Change control steps">
-        <li><button type="button" data-go="1" aria-current="step"><b>1. Before</b><span>Maps callers &amp; governing rules</span></button></li>
-        <li><button type="button" data-go="2"><b>2. Check</b><span>Blocks violation with exact fix</span></button></li>
-        <li><button type="button" data-go="3"><b>3. Repair</b><span>Re-verifies: 0 new violations</span></button></li>
-        <li><button type="button" data-go="4"><b>4. Proof</b><span>Seals RFC 6962 Merkle receipt</span></button></li>
-      </ol>
-    </figure>
-  </div>
-</section>
-
-<!-- SIGNAL RIBBON -->
-<div class="ribbon">
-  <div class="wrap">
-    <p class="say">Not another AI reviewer. <span>A deterministic gate around every change.</span></p>
-    <div class="item"><b>Before &amp; after supported edits</b><span>Pre-edit context, post-edit verification, and PR check</span></div>
-    <div class="item"><b>Your rules, human-approved</b><span>Drafted from your docs &amp; ADRs, locked by your team</span></div>
-    <div class="item"><b>Local-first engine</b><span>Local Engine analysis does not upload source</span></div>
-  </div>
-</div>
-
-<!-- CINEMATIC DASHBOARD WALKTHROUGH -->
-<!-- THE GARUDA PLATFORM -->
-<section id="platform" class="alt">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-kicker"><span>●</span><span>The Garuda Platform</span></div>
-      <h2>One engineering system. A continuous feedback loop.</h2>
-      <p class="lead">AI agents shouldn't have to rediscover your architecture, guess organizational rules, or decide whether their own changes are safe. Garuda connects engineering knowledge, organizational governance, and controlled agent execution into one continuous lifecycle.</p>
-    </div>
-
-    <div class="platform-grid reveal reveal-d1">
-      <div class="platform-card">
-        <div class="platform-top">
-          <h3 class="platform-name">Garuda Engine</h3>
-          <span class="status-badge avail">Available · Open Source</span>
+      <div class="product-window card" aria-label="Interactive Garuda change preview">
+        <div class="window-bar">
+          <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="window-title">workspace / payments / proposed change</div>
+          <span class="status info">LIVE PREVIEW</span>
         </div>
-        <div class="platform-verbs">Understand · Analyze · Verify</div>
-        <p>Code graph, compiler AST, API contracts, team policies, blast radius, deterministic evidence, and RFC 6962 Merkle receipts.</p>
-      </div>
-
-      <div class="platform-card">
-        <div class="platform-top">
-          <h3 class="platform-name">Garuda Teams</h3>
-          <span class="status-badge early">Early Access</span>
-        </div>
-        <div class="platform-verbs">Remember · Govern</div>
-        <p>Service ownership, organizational knowledge, architecture decisions, PR Change Briefs, multi-repo impact, human approvals, and change history.</p>
-      </div>
-
-      <div class="platform-card">
-        <div class="platform-top">
-          <h3 class="platform-name">Garuda Harness</h3>
-          <span class="status-badge dev">In Development</span>
-        </div>
-        <div class="platform-verbs">Plan · Execute</div>
-        <p>Bounded agent orchestration, fail-closed scoped tools, portable cross-agent manifests, checkpoints, and independent reviewers. Durable leases and integrated recovery remain acceptance gates.</p>
-      </div>
-
-      <div class="platform-card">
-        <div class="platform-top">
-          <h3 class="platform-name">Garuda Cloud Intelligence</h3>
-          <span class="status-badge early">Paid · AWS MVP</span>
-        </div>
-        <div class="platform-verbs">Map · Verify · Detect Drift</div>
-        <p>Extends Garuda's graph into AWS &amp; IaC: Code-to-IAM permission checks, serverless operational policies, and 3-way drift detection.</p>
-      </div>
-    </div>
-
-    <!-- PLATFORM & CODE-TO-CLOUD ARCHITECTURE DIAGRAMS -->
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px;" class="reveal reveal-d1">
-      <figure style="margin:0;background:var(--surface);border:1px solid var(--wire);border-radius:14px;padding:18px;">
-        <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px;">Unified 4-Plane Control Architecture</div>
-        <svg viewBox="0 0 520 220" width="100%" role="img" aria-label="Garuda 4-plane platform diagram connecting Engine, Teams, Cloud Intelligence, and Harness">
-          <rect x="10" y="16" width="150" height="58" rx="8" fill="#EAF5EE" stroke="#166534" stroke-width="1.4"/>
-          <text x="85" y="40" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#191B19">Garuda Engine</text>
-          <text x="85" y="58" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#166534">AST · 60 MCP · Receipts</text>
-
-          <rect x="185" y="16" width="150" height="58" rx="8" fill="#FEF7E6" stroke="#854D0E" stroke-width="1.4"/>
-          <text x="260" y="40" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#191B19">Garuda Teams</text>
-          <text x="260" y="58" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#854D0E">Org Graph · Approvals</text>
-
-          <rect x="360" y="16" width="150" height="58" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="1.4"/>
-          <text x="435" y="40" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#191B19">Garuda Harness</text>
-          <text x="435" y="58" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#334155">Leased Agents · Repair</text>
-
-          <rect x="95" y="114" width="330" height="52" rx="8" fill="#FFFFFF" stroke="#191B19" stroke-width="1.5"/>
-          <text x="260" y="136" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#191B19">Garuda Cloud Intelligence (Paid)</text>
-          <text x="260" y="153" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#4A4D48">AWS · IaC · Code-to-IAM · 3-Way Drift</text>
-
-          <line x1="160" y1="45" x2="185" y2="45" stroke="#191B19" stroke-width="1.4"/>
-          <line x1="335" y1="45" x2="360" y2="45" stroke="#191B19" stroke-width="1.4"/>
-          <line x1="85" y1="74" x2="165" y2="114" stroke="#166534" stroke-width="1.3" stroke-dasharray="4 3"/>
-          <line x1="260" y1="74" x2="260" y2="114" stroke="#854D0E" stroke-width="1.4"/>
-          <line x1="435" y1="74" x2="355" y2="114" stroke="#334155" stroke-width="1.3" stroke-dasharray="4 3"/>
-          <text x="260" y="198" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#4A4D48">Continuous evidence-backed feedback loop · Zero source-code upload</text>
-        </svg>
-      </figure>
-
-      <figure style="margin:0;background:var(--surface);border:1px solid var(--wire);border-radius:14px;padding:18px;">
-        <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px;">Live Code-to-Cloud Blast Radius (15 Affected Nodes · BLOCK)</div>
-        <svg viewBox="0 0 520 220" width="100%" role="img" aria-label="Verified Code-to-Cloud blast radius graph from bedrock_analysis_lambda.py across Lambda, Step Functions, Glue, IAM, and S3">
-          <rect x="8" y="80" width="118" height="44" rx="6" fill="#FDECEC" stroke="#991B1B" stroke-width="1.5"/>
-          <text x="67" y="99" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="600" fill="#991B1B">bedrock_lambda.py</text>
-          <text x="67" y="114" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#991B1B">DIRECT EDIT</text>
-
-          <rect x="158" y="34" width="128" height="40" rx="6" fill="#EAF5EE" stroke="#166534" stroke-width="1.4"/>
-          <text x="222" y="51" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="600" fill="#191B19">bedrock-analysis</text>
-          <text x="222" y="65" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#166534">OBSERVED Lambda</text>
-
-          <rect x="158" y="128" width="128" height="40" rx="6" fill="#FEF7E6" stroke="#854D0E" stroke-width="1.4"/>
-          <text x="222" y="145" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="600" fill="#191B19">netflix-datalake</text>
-          <text x="222" y="159" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#854D0E">S3 Bucket + DLQ</text>
-
-          <rect x="330" y="18" width="178" height="38" rx="6" fill="#F1F5F9" stroke="#334155" stroke-width="1.3"/>
-          <text x="419" y="35" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#191B19">Step Functions → Glue Jobs</text>
-          <text x="419" y="48" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#4A4D48">raw-to-processed · redshift</text>
-
-          <rect x="330" y="76" width="178" height="38" rx="6" fill="#FDECEC" stroke="#991B1B" stroke-width="1.3"/>
-          <text x="419" y="93" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#991B19">IAM Role &amp; Missing Perms</text>
-          <text x="419" y="106" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#991B19">Wildcard '*' + kinesis:PutRecord</text>
-
-          <rect x="330" y="134" width="178" height="38" rx="6" fill="#F1F5F9" stroke="#334155" stroke-width="1.3"/>
-          <text x="419" y="151" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#191B19">Downstream ETL Scripts</text>
-          <text x="419" y="164" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#4A4D48">dev_netflix_processed_events.py</text>
-
-          <line x1="126" y1="95" x2="158" y2="56" stroke="#191B19" stroke-width="1.3"/>
-          <line x1="126" y1="108" x2="158" y2="146" stroke="#191B19" stroke-width="1.3"/>
-          <line x1="286" y1="48" x2="330" y2="37" stroke="#334155" stroke-width="1.2"/>
-          <line x1="286" y1="60" x2="330" y2="92" stroke="#991B1B" stroke-width="1.2"/>
-          <line x1="286" y1="148" x2="330" y2="152" stroke="#334155" stroke-width="1.2"/>
-          <text x="260" y="198" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#4A4D48">Traced locally in milliseconds · 0 LLM tokens · $0 AWS cost</text>
-        </svg>
-      </figure>
-    </div>
-
-    <div class="feedback-bar reveal reveal-d1">
-      <strong>Continuous engineering feedback</strong>
-      <span>Verified changes, updated evidence, recorded decisions, and reusable knowledge for the next task.</span>
-    </div>
-    <p class="arch-note">Illustrative target architecture. Product availability is identified separately rather than implying every capability is already production-ready.</p>
-  </div>
-</section>
-
-<!-- CONCEPTUAL CLOSED-LOOP WORKFLOW -->
-<section id="closed-loop">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-kicker"><span>●</span><span>Conceptual End-to-End Agent Workflow</span></div>
-      <h2>From request to verified change.</h2>
-      <p class="lead">How Garuda Engine (available), Garuda Teams (early access), and Garuda Harness (in development) connect to govern an AI-assisted change without letting an agent grade its own homework.</p>
-    </div>
-
-    <div class="loop-grid reveal reveal-d1">
-      <div class="loop-step">
-        <span class="loop-num">01 · DEVELOPER REQUEST</span>
-        <h3>"Add a new settlement calculation."</h3>
-        <p>A developer or ticket initiates a scoped engineering task against a pinned repository commit.</p>
-      </div>
-      <div class="loop-step">
-        <span class="loop-num">02 · CONTEXT RETRIEVAL</span>
-        <h3>Architecture + approved rules</h3>
-        <p>Engine identifies symbol dependencies and contracts; Teams retrieves approved business rules and service owners.</p>
-      </div>
-      <div class="loop-step">
-        <span class="loop-num">03 · AGENT EXECUTION</span>
-        <h3>Bounded, leased worktree</h3>
-        <p>Harness creates a bounded execution lease, restricts tool permissions by role, and coordinates coding agents.</p>
-      </div>
-      <div class="loop-step">
-        <span class="loop-num">04 · INDEPENDENT VERIFICATION</span>
-        <h3>Deterministic Engine gate</h3>
-        <p>Engine independently checks architecture boundaries, API contracts, blast radius, and policy compliance—issuing a Merkle receipt.</p>
-      </div>
-      <div class="loop-step">
-        <span class="loop-num">05 · HUMAN GOVERNANCE</span>
-        <h3>Owner review &amp; ratification</h3>
-        <p>Teams routes the verified change brief to the right service owner. No agent merges without explicit human sign-off.</p>
-      </div>
-      <div class="loop-step">
-        <span class="loop-num">06 · KNOWLEDGE UPDATE</span>
-        <h3>Context carried forward</h3>
-        <p>Verified evidence, updated contracts, and ratified decisions become immediately available to the next engineering task.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="walkthrough">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-kicker"><span>●</span><span>Live Dashboard Walkthrough · 49 Seconds</span></div>
-      <h2>See the entire control plane in action.</h2>
-      <p class="lead">Watch Garuda catch a 10× unit-scaling bug (`48 Crore` vs `4.8 Crore`), freeze a formula with 142 downstream callers, link written specs to AST symbols, and seal every verdict to a Merkle root.</p>
-    </div>
-
-    <div class="theater-wrap reveal reveal-d1">
-      <div class="cinema-frame">
-        <div class="cinema-bar">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <span class="trace-dots"><span></span><span></span><span></span></span>
-            <span>Garuda Command Center · http://localhost:8080/dashboard</span>
+        <div class="window-body">
+          <div class="live-tabs" aria-label="Change preview state">
+            <button type="button" data-live-state="proposed" aria-pressed="true">AI first attempt</button>
+            <button type="button" data-live-state="repaired" aria-pressed="false">After repair</button>
+            <button type="button" data-live-state="evidence" aria-pressed="false">Evidence</button>
           </div>
-          <span class="live-tag"><span class="pulse-dot" style="width:6px;height:6px;"></span>49s HD Walkthrough</span>
+
+          <div class="change-file">
+            <div class="file-top"><span>payments/service.go</span><span>ProcessPayment()</span></div>
+            <div class="code" id="hero-code"></div>
+          </div>
+
+          <div class="signal-grid" aria-label="Impact summary">
+            <div class="signal"><strong id="hero-affected">17</strong><span>affected symbols</span></div>
+            <div class="signal"><strong id="hero-services">3</strong><span>services</span></div>
+            <div class="signal"><strong id="hero-owners">2</strong><span>owners</span></div>
+            <div class="signal"><strong id="hero-rules">1</strong><span>blocking rules</span></div>
+          </div>
+
+          <div class="verdict">
+            <span class="status block" id="hero-verdict-badge">BLOCK</span>
+            <div>
+              <h3 id="hero-verdict-title">Architecture boundary crossed</h3>
+              <p id="hero-verdict-body">Payment code now writes to storage directly instead of using the approved repository path.</p>
+            </div>
+          </div>
+          <div class="path" id="hero-path" aria-label="Impact path"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="problem">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">The problem</span>
+          <h2>The diff looks fine. <span class="serif">The consequence lives elsewhere.</span></h2>
+        </div>
+        <p class="section-lead">AI has made changing software dramatically faster. Understanding the full consequence of those changes has not accelerated at the same rate.</p>
+      </div>
+
+      <div class="problem-grid reveal">
+        <article class="story-card card">
+          <span class="status review">ONE SMALL EDIT</span>
+          <h3>A local change can cross service, ownership and architecture boundaries.</h3>
+          <p>A shared function changes in one repository. A checkout path, refund worker or cloud permission can depend on it somewhere else. Reviewers see the changed lines; the system sees the relationship.</p>
+          <div class="story-flow" aria-label="Consequence flow">
+            <div class="flow-row"><span>Diff</span><div class="flow-bar"></div></div>
+            <div class="flow-row"><span>Callers</span><div class="flow-bar"></div></div>
+            <div class="flow-row"><span>Services</span><div class="flow-bar"></div></div>
+            <div class="flow-row"><span>Owners</span><div class="flow-bar"></div></div>
+            <div class="flow-row"><span>Cloud / rules</span><div class="flow-bar"></div></div>
+          </div>
+        </article>
+
+        <div class="problem-cards">
+          <article class="problem-card card">
+            <span class="eyebrow">Impact</span>
+            <h3>Nobody sees everything a change touches.</h3>
+            <p>Changed files are only the starting point. Callers, APIs, services, owners and infrastructure dependencies can sit outside the diff.</p>
+          </article>
+          <article class="problem-card card">
+            <span class="eyebrow">Rules</span>
+            <h3>Architecture knowledge lives where agents may not look.</h3>
+            <p>ADRs, CODEOWNERS, docs and team conventions only help if they become usable context and enforceable checks.</p>
+          </article>
+          <article class="problem-card card">
+            <span class="eyebrow">Evidence</span>
+            <h3>After the incident, somebody has to prove what was checked.</h3>
+            <p>Garuda binds decisions to revisions, rules and evidence rather than leaving only a conversational explanation behind.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lab">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Interactive change lab</span>
+          <h2>Don't read about Garuda. <span class="serif">Break something.</span></h2>
+        </div>
+        <p class="section-lead">Explore the same kind of graph, policy and evidence surfaces the product uses. Pick a scenario, inspect the path, then open the full control room to repair and re-check it.</p>
+      </div>
+
+      <div class="lab-shell card reveal">
+        <aside class="lab-sidebar" aria-label="Scenarios">
+          <div class="lab-label">Scenario</div>
+          <div class="lab-chips">
+            <button type="button" data-scenario="architecture" aria-pressed="true">Architecture guardrail</button>
+            <button type="button" data-scenario="contract" aria-pressed="false">API contract</button>
+            <button type="button" data-scenario="cloud" aria-pressed="false">Code → cloud</button>
+            <button type="button" data-scenario="handoff" aria-pressed="false">Agent handoff</button>
+          </div>
+          <div class="request-box">
+            <strong id="lab-name">Architecture guardrail</strong>
+            <p id="lab-request">Route charge creation directly to the database.</p>
+          </div>
+          <a class="btn primary" id="lab-full-link" href="demo.html?scenario=architecture" style="margin-top:14px;width:100%">Open full control room →</a>
+        </aside>
+
+        <div class="lab-main">
+          <div class="lab-label">System graph</div>
+          <div class="graph-stage" aria-label="Interactive dependency graph">
+            <svg class="graph-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="18" y1="50" x2="37" y2="27"></line>
+              <line class="hot" x1="37" y1="27" x2="51" y2="68"></line>
+              <line x1="51" y1="68" x2="70" y2="38"></line>
+              <line x1="70" y1="38" x2="85" y2="64"></line>
+              <line x1="37" y1="27" x2="85" y2="64"></line>
+            </svg>
+            <span class="graph-node primary" id="graph-node-0">HTTP handler</span>
+            <span class="graph-node" id="graph-node-1">Payment service</span>
+            <span class="graph-node risk" id="graph-node-2">Repository</span>
+            <span class="graph-node" id="graph-node-3">Ledger</span>
+            <span class="graph-node" id="graph-node-4">Reporting</span>
+          </div>
+          <div class="lab-footer">
+            <p id="lab-note">Configured static boundary; open the full lab to repair and re-check it.</p>
+            <a class="text-link small" href="use-cases.html">All eight scenarios →</a>
+          </div>
         </div>
 
-        <div class="video-stage" id="video-stage">
-          <video id="walkthrough-video" playsinline preload="metadata" poster="img/walkthrough-poster.jpg">
+        <aside class="lab-inspector" aria-label="Change inspection">
+          <div class="inspector-row"><span>Decision</span><strong><span class="status block" id="lab-verdict">BLOCK</span></strong></div>
+          <div class="inspector-row"><span>Rule</span><strong class="mono" id="lab-rule">payment-no-direct-db</strong></div>
+          <div class="inspector-row"><span>Impact</span><strong id="lab-impact">3 services · 2 owners</strong></div>
+          <div class="inspector-row"><span>Why</span><p id="lab-why">A new direct database dependency crosses the approved service boundary.</p></div>
+          <div class="inspector-row"><span>Evidence</span><strong class="mono" id="lab-evidence">payment/handler.go:42</strong></div>
+        </aside>
+      </div>
+
+      <div id="walkthrough" class="card reveal" style="margin-top:18px;padding:16px">
+        <div class="walkthrough-grid">
+          <video controls preload="metadata" poster="img/walkthrough-poster.jpg" style="width:100%;border-radius:12px;background:#000">
             <source src="video/garuda-walkthrough.mp4" type="video/mp4">
+            Your browser does not support the video element.
           </video>
-          <div class="video-overlay-play" id="video-overlay">
-            <div class="play-orb" aria-hidden="true">▶</div>
+          <div style="padding:12px">
+            <span class="eyebrow">49-second walkthrough</span>
+            <h3 style="font-size:1.8rem;letter-spacing:-.04em;margin:14px 0 10px">See the control loop without leaving the page.</h3>
+            <p class="muted small">Graph the change, detect a boundary violation, repair it, re-check it and preserve the decision evidence.</p>
+            <a class="text-link small" href="demo.html">Prefer to click through it yourself? Open the interactive lab →</a>
           </div>
-        </div>
-
-        <div class="cinema-controls">
-          <button class="ctrl-btn" id="vid-play-btn" type="button">▶ Play</button>
-          <button class="ctrl-btn" id="vid-mute-btn" type="button">🔊 Audio</button>
-          <div class="scrubber" id="vid-scrubber" role="slider" aria-label="Video timeline" aria-valuemin="0" aria-valuemax="49" aria-valuenow="0" tabindex="0">
-            <div class="scrubber-fill" id="vid-scrubber-fill"></div>
-          </div>
-          <span class="time-readout" id="vid-time">00:00 / 00:49</span>
-          <button class="ctrl-btn" id="vid-fs-btn" type="button" title="Fullscreen">⛶</button>
-        </div>
-      </div>
-
-      <div class="chapters" id="video-chapters" aria-label="Walkthrough chapters">
-        <button class="chapter-btn active" type="button" data-start="0" data-end="5">
-          <div class="chapter-top"><span class="chapter-title">01 · Talon Active Guard</span><span class="chapter-ts">00:00</span></div>
-          <div class="chapter-desc">Live enforcement gate and 6 installed IDE, MCP &amp; Git hooks providing checks around supported agent edits when hooks are configured.</div>
-        </button>
-        <button class="chapter-btn" type="button" data-start="5" data-end="10">
-          <div class="chapter-top"><span class="chapter-title">02 · 10× Unit Mismatch</span><span class="chapter-ts">00:05</span></div>
-          <div class="chapter-desc">Catches 48.00 Crore vs 4.80 Crore cross-team reporting drift before external audit via AST &amp; SQL lineage.</div>
-        </button>
-        <button class="chapter-btn" type="button" data-start="10" data-end="15">
-          <div class="chapter-top"><span class="chapter-title">03 · 142 Downstream Callers</span><span class="chapter-ts">00:10</span></div>
-          <div class="chapter-desc">Compares competing team formulas with 0.0–1.0 weights and locks HIGH/SEVERE surfaces against silent overwrites.</div>
-        </button>
-        <button class="chapter-btn" type="button" data-start="15" data-end="19">
-          <div class="chapter-top"><span class="chapter-title">04 · Specs Connected to Code</span><span class="chapter-ts">00:15</span></div>
-          <div class="chapter-desc">Interactive 4-tier lineage graph linking ADRs and specs directly to extracted MUST/MUST_NOT rules and AST symbols.</div>
-        </button>
-        <button class="chapter-btn" type="button" data-start="19" data-end="24">
-          <div class="chapter-top"><span class="chapter-title">05 · AST Root-Cause Trace</span><span class="chapter-ts">00:19</span></div>
-          <div class="chapter-desc">Traces exact function symbols, file paths, and divisor logic across pipelines to pinpoint why numbers diverge.</div>
-        </button>
-        <button class="chapter-btn" type="button" data-start="24" data-end="49">
-          <div class="chapter-top"><span class="chapter-title">06 · Merkle Proof &amp; Verdict Gate</span><span class="chapter-ts">00:24</span></div>
-          <div class="chapter-desc">Anchors every ALLOW, WARN, REVIEW, and BLOCK verdict to an append-only RFC 6962 SHA-256 Merkle root.</div>
-        </button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- DECEMBER BENCHMARK PROOF -->
-<!-- LIVING KNOWLEDGE BASE -->
-<section id="knowledge">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-kicker"><span>●</span><span>Garuda Knowledge Base</span></div>
-      <h2>Software that remembers why.</h2>
-      <p class="lead">Our planned code-verified Knowledge Base will connect authorized historical decisions to current code, policies and runtime evidence. It builds on three existing product layers with different availability. Connectors and full feasibility workflows are planned, not shipped.</p>
-    </div>
-
-    <div class="kb-layout reveal reveal-d1">
-      <div class="kb-layers">
-        <div class="kb-layer">
-          <h3><span>Technical knowledge — Engine</span><span class="status-badge avail">Available</span></h3>
-          <p>Code structure, AST dependencies, API contracts, extracted rules from <code>AGENTS.md</code> and ADRs, cryptographic evidence, and explicit unknowns.</p>
-        </div>
-        <div class="kb-layer">
-          <h3><span>Organizational knowledge — Teams</span><span class="status-badge early">Early Access</span></h3>
-          <p>Service ownership, architecture decisions, approved business rules, human ratifications, and cross-team repository relationships.</p>
-        </div>
-        <div class="kb-layer">
-          <h3><span>Execution knowledge — Harness</span><span class="status-badge dev">In Development</span></h3>
-          <p>What agents were asked to do, which tools they used, which paths changed, what failed deterministic checks, and what passed verification.</p>
         </div>
       </div>
 
@@ -1642,31 +1491,22 @@ footer .sp { flex: 1; }
       <button type="button" class="active" data-mode="block" id="sim-btn-block" role="tab" aria-selected="true">1. Proposed AI Edit (BLOCK)</button>
       <button type="button" data-mode="allow" id="sim-btn-allow" role="tab" aria-selected="false">2. Repaired Edit (ALLOW + SEALED)</button>
     </div>
+  </section>
 
-    <div class="story-grid reveal reveal-d1">
-      <div class="diff-card">
-        <div class="diff-bar">
-          <span>payment/handler.go</span>
-          <span id="sim-diff-status" style="color:#FCA5A5;">proposed edit · violates payment-no-direct-db</span>
+  <section class="section" id="platform">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">One engineering system</span>
+          <h2>Code. Cloud. Knowledge. <span class="serif">Agents.</span></h2>
         </div>
-        <pre class="diff-pre" id="sim-diff-code"><span class="c">func (h *Handler) Charge(ctx context.Context, req Request) error {</span>
-<span class="del">-   return h.repo.RecordCharge(ctx, req)</span>
-<span class="add">+   _, err := h.db.ExecContext(ctx, insertCharge, req.ID, req.Amount)</span>
-<span class="add">+   return err</span>
-<span class="c">}</span></pre>
+        <p class="section-lead">Garuda is not a wrapper around one model. It builds an evidence foundation that people and compatible agents can use across the software lifecycle.</p>
       </div>
 
-      <div class="verdict-stack">
-        <div class="vcard highlight-block" id="sim-vcard-block">
-          <span class="vtag block">BLOCK</span>
-          <h3>Direct database access in payment code</h3>
-          <p>Garuda names the policy (<code>payment-no-direct-db</code>), exact file and line, and emits a deterministic self-repair instruction to the AI agent.</p>
-          <div class="fix-box">Self-Repair: call h.repo.RecordCharge(ctx, req)</div>
-        </div>
-        <div class="vcard" id="sim-vcard-allow">
-          <span class="vtag allow">ALLOW</span>
-          <h3>Re-verified after repair</h3>
-          <p>0 net-new violations. Pre-existing baseline debt is tracked separately so teams adopt guardrails without freezing shipping.</p>
+      <div class="platform-map reveal">
+        <div class="surface-stack">
+          <article class="surface card"><span class="icon">01 / CODE</span><h3>Software relationships</h3><p>Functions, types, callers, dependencies, APIs, repositories and services.</p></article>
+          <article class="surface card"><span class="icon">02 / CLOUD</span><h3>Infrastructure consequence</h3><p>Connect supported code and IaC evidence to cloud resources, permissions and deployment paths as coverage develops.</p></article>
         </div>
         <div class="vcard" id="sim-vcard-seal">
           <span class="vtag seal">RFC 6962 SEALED</span>
@@ -1795,230 +1635,211 @@ footer .sp { flex: 1; }
           <text x="12" y="64" fill="#d4d9df" font-size="10.5" font-family="monospace">Verified via P7 OTel spans</text>
         </g>
 
-        <g transform="translate(15, 130)">
-          <rect width="300" height="72" rx="10" fill="#13251f" stroke="#34d399" stroke-width="1.6" />
-          <text x="14" y="22" fill="#34d399" font-size="9.5" font-family="monospace">5 · GARUDA + YOUR LLM (CLAUDE · CODEX · GEMINI)</text>
-          <text x="14" y="43" fill="#f8fafc" font-size="12.5" font-weight="600">Safe Non-Breaking Workaround</text>
-          <text x="14" y="60" fill="#9aa3ae" font-size="10.5" font-family="monospace">Adapter shim · 0 broken callers · Merkle sealed</text>
-        </g>
-      </svg>
-    </div>
-  </div>
-</section>
-
-<section id="edge-cases" class="alt">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow"><span>Real Enterprise Failure Patterns</span></div>
-      <h2>The cost of uncontrolled software change—and real failure patterns.</h2>
-      <p class="lead">Case 01 is an anonymized founder-observed rollout scenario; Cases 02–06 are illustrative enterprise failure patterns. Industry figures below provide broader economic context.</p>
-    </div>
-
-    <div class="stat-strip">
-      <div class="stat-box">
-        <div class="stat-num">$2.41 Trillion</div>
-        <div class="stat-desc">Estimated annual cost of poor software quality in the U.S. alone, alongside ~$1.52T in technical debt (<a href="https://www.it-cisq.org/the-cost-of-poor-quality-software-in-the-us-a-2022-report/" target="_blank" rel="noopener">CISQ Report</a>).</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num">57% &gt; $100K · 20% &gt; $1M</div>
-        <div class="stat-desc">Share of organizations reporting their last major outage cost over $100,000, with 1 in 5 exceeding $1M (<a href="https://uptimeinstitute.com/about-ui/press-releases/uptime-announces-annual-outage-analysis-report-2026" target="_blank" rel="noopener">Uptime Institute 2026</a>).</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num">Higher Instability</div>
-        <div class="stat-desc">DORA research shows rapid AI code adoption correlates with higher delivery instability and change failures without verification guardrails (<a href="https://www.splunk.com/en_us/blog/learn/state-of-devops.html" target="_blank" rel="noopener">DORA / State of DevOps</a>).</div>
-      </div>
-    </div>
-
-    <div class="ec-grid">
-      <div class="ec-card">
-        <span class="ec-tag">CASE 01 · ROLLOUT &amp; HARD DELETE</span>
-        <h3>The 30-Lakh Rollout &amp; Irreversible Database Deletion</h3>
-        <p><strong>What happened:</strong> A feature rolled out to 30 lakh (3M) customers across three cohorts. Cohorts 1 and 2 succeeded, but Cohort 3 (15,000 users) triggered an unhandled edge case that executed a <strong>hard delete</strong> on the customer coverage database. With rollout held open, active records were deleted from the primary database—leaving recovery dependent on a single retained master replica.</p>
-        <p><strong>How Garuda can help detect or block this pattern:</strong> Traces cohort handlers down to persistence layers, blocks unguarded hard-delete paths via fail-closed data-safety policies, and provides a safe soft-delete workaround before merge.</p>
-      </div>
-      <div class="ec-card">
-        <span class="ec-tag">CASE 02 · FINANCIAL LOGIC DRIFT</span>
-        <h3>The 10× Currency &amp; Unit Mismatch</h3>
-        <p><strong>What happened:</strong> A pricing calculation applied a different scaling multiplier than a downstream settlement service (such as 48 Crore vs. 4.8 Crore—a 10× discrepancy), passing compilation cleanly while distorting production billing.</p>
-        <p><strong>How Garuda can help detect or block this pattern:</strong> Maps every downstream consumer of shared pricing helpers and surfaces conflicting team formula conventions before merge.</p>
-      </div>
-      <div class="ec-card">
-        <span class="ec-tag">CASE 03 · P5 CONTRACTUAL HOLE</span>
-        <h3>The Ghost API Dependency That Broke Checkout</h3>
-        <p><strong>What happened:</strong> A backend cleanup renamed an internal route and dropped a response field. Backend tests stayed green, while live customer checkout screens failed silently with 404/500 errors.</p>
-        <p><strong>How Garuda can help detect or block this pattern:</strong> <code>garuda contract scan|diff</code> reconciles OpenAPI, Protobuf, and GraphQL specs against backend handlers and frontend calls with exact <code>file:line</code> evidence.</p>
-      </div>
-      <div class="ec-card">
-        <span class="ec-tag">CASE 04 · CROSS-TEAM RIPPLE</span>
-        <h3>The Shared Store Refactor (<code>pg.store.CallPayments</code>)</h3>
-        <p><strong>What happened:</strong> Optimizing a shared store helper altered error behavior for three upstream APIs and two background refund workers owned by teams who were never tagged on the PR.</p>
-        <p><strong>How Garuda can help detect or block this pattern:</strong> Reverse-AST tracing (<code>garuda pr-brief</code> + <code>services.yaml</code> + <code>CODEOWNERS</code>) identifies every impacted service and alerts owning teams automatically.</p>
-      </div>
-      <div class="ec-card">
-        <span class="ec-tag">CASE 05 · UNGOVERNED AI / HOTFIX</span>
-        <h3>The "Quick Fix" That Bypassed Tenant Isolation</h3>
-        <p><strong>What happened:</strong> Under incident pressure—or via an unguided coding agent—a handler imported the raw DB driver directly, bypassing tenant scoping, audit logs, and idempotency checks.</p>
-        <p><strong>How Garuda can help detect or block this pattern:</strong> Compiles written team rules (<code>CLAUDE.md</code>, ADRs, YAML policies) into a fail-closed Talon gate with an instant self-repair prompt.</p>
-      </div>
-      <div class="ec-card">
-        <span class="ec-tag">CASE 06 · P7 RUNTIME DRIFT</span>
-        <h3>The Phantom Production Path</h3>
-        <p><strong>What happened:</strong> Engineers refactored a handler believed to be dead code, while live partner webhooks were still routing through it in production.</p>
-        <p><strong>How Garuda can help detect or block this pattern:</strong> <code>garuda runtime reconcile</code> correlates live OpenTelemetry traces with static AST symbols to prove what actually executes in production.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="privacy">
-  <div class="wrap priv-grid">
-    <div class="sec-head reveal" style="margin-bottom:0;">
-      <div class="sec-kicker"><span>●</span><span>Local-First Architecture</span></div>
-      <h2>Local-first verification.</h2>
-      <p class="lead">Built to sit beside your most sensitive financial, healthcare, and core infrastructure codebases—without requiring a source upload for supported Engine analysis.</p>
-    </div>
-    <ul class="facts-grid reveal reveal-d1">
-      <li><h3>Runs where your code lives</h3><p>AST extraction, call-graph analysis, and policy gates execute locally with results stored in your local database.</p></li>
-      <li><h3>No Garuda cloud required</h3><p>No vendor account, no source upload, and no external API keys required for the core engine.</p></li>
-      <li><h3>Zero AI model inside the gate</h3><p>Supported deterministic Engine checks run without sending code to an LLM provider.</p></li>
-      <li><h3>Telemetry off, Apache-2.0 open</h3><p>Telemetry is off by default. Inspect, audit, and build every single line of code yourself.</p></li>
-        </ul>
-    <div class="boundary-grid reveal reveal-d1" style="grid-column: 1 / -1;">
-      <div class="boundary-card">
-        <h3>Garuda Engine (Open Source)</h3>
-        <p>Performs 100% of source analysis locally on your machine or inside your own CI runner. Garuda Engine does not upload source; configured external agents have separate data boundaries.</p>
-      </div>
-      <div class="boundary-card">
-        <h3>Garuda Teams (Early Access)</h3>
-        <p>Designed to receive allowlisted governance metadata from customer CI. Commercial isolation and data-handling acceptance remain pending.</p>
-      </div>
-      <div class="boundary-card">
-        <h3>Garuda Harness (In Development)</h3>
-        <p>Executes inside your CI or local isolated worktrees through your configured agent CLIs and fail-closed ToolBroker. Designed without automatic merging; required CI and human approval must be configured.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- GARUDA TEAMS -->
-<section id="teams" class="alt">
-  <div class="wrap teams-grid">
-    <div class="reveal">
-      <div class="sec-head" style="margin-bottom:24px;">
-        <div class="sec-kicker"><span>●</span><span>Garuda Teams · Early Access</span></div>
-        <h2>Every pull request tells the right team what it can break.</h2>
-        <p class="lead">Install the GitHub App, add <code>services.yaml</code> or <code>CODEOWNERS</code>, and every PR gets one idempotent Change Brief: impacted services, reverse AST call paths to entrypoints, owners to notify, rule verdicts, and exact coverage.</p>
-      </div>
-      <ul class="points">
-        <li><h3>Downstream owners hear immediately</h3><p>Maps touched symbols backwards to HTTP, CLI, and <code>services.yaml</code> entrypoints, then notifies <code>CODEOWNERS</code> teams whose services can break—even when none of their files were directly edited.</p></li>
-        <li><h3>Honest coverage reporting</h3><p>Coverage is reported explicitly; configure strict coverage and required CI checks to block incomplete verification. Any unverified path is stated plainly instead of passing silently.</p></li>
-        <li><h3>Local analysis in your CI</h3><p>Executes inside your own GitHub Actions runner. Only symbol names, paths, and verdicts are reported—never source code.</p></li>
-      </ul>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;">
-        <a class="btn primary js-call" href="mailto:contact@getgaruda.in?subject=Garuda%20Teams%20design%20partner">Become a design partner</a>
-        <a class="btn ghost" href="#talk">Book a demo</a>
-      </div>
-    </div>
-
-    <div class="reveal reveal-d1">
-      <div class="brief-card" role="img" aria-label="Example Garuda Teams pull request brief">
-        <div class="brief-top">
-          <span class="brief-ok" aria-hidden="true">✓</span>
-          <span>Garuda Teams: change brief</span>
-          <span class="t">fully analysed</span>
+        <div class="control-spine">
+          <img src="img/mark.png" alt="">
+          <strong>GARUDA</strong>
+          <small>UNDERSTAND<br>CHECK<br>ACT<br>VERIFY<br>REMEMBER</small>
         </div>
-        <div class="brief-body">
-          <h4>Who this affects</h4>
-          <p>This change can affect code owned by <code>@acme/ledger</code>, who own none of the changed files.</p>
-          <h4>What it can affect</h4>
-          <table>
-            <thead><tr><th>Severity</th><th>Entity</th><th>Owner</th></tr></thead>
-            <tbody>
-              <tr><td><span class="sev high">HIGH</span></td><td><code>ledger.Post</code></td><td><code>@acme/ledger</code></td></tr>
-              <tr><td><span class="sev low">LOW</span></td><td><code>notify.Send</code></td><td><code>@acme/platform</code></td></tr>
-            </tbody>
-          </table>
-          <h4>Reverse call path to entrypoint</h4>
-          <p><code>POST /v1/charges → ChargeHandler → ledger.Post</code> (depth 2 · <code>OBSERVATION</code>)</p>
-          <h4>Your rules</h4>
-          <p>4 rules checked · 0 net-new violations · Coverage: <b>complete</b> (3 of 3 changed files analysed).</p>
+
+        <div class="surface-stack">
+          <article class="surface card"><span class="icon">03 / KNOWLEDGE</span><h3>Engineering intent</h3><p>Policies, architecture decisions, ownership, documentation and approved rules.</p></article>
+          <article class="surface card"><span class="icon">04 / AGENTS</span><h3>Portable context</h3><p>Give Claude Code, Codex, Cursor and other compatible agents structured context instead of rebuilding it from scratch.</p></article>
         </div>
-        <div class="brief-foot">Built from metadata your CI sent. Zero source code left your GitHub Actions runner.</div>
-      </div>
-      <div class="mention-box">
-        <span class="who">@acme/ledger</span> — this change can affect <b>ledger.Post</b> in code you own. Full brief attached in Checks.
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- QUICKSTART -->
-<section id="start">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-kicker"><span>●</span><span>Zero-Dependency Setup</span></div>
-      <h2>Get started in minutes.</h2>
-      <p class="lead">Try an interactive 30-second demo with no database, or install the full local engine and 10-surface dashboard.</p>
-    </div>
-
-        <div class="avail-grid reveal">
-      <div class="avail-card">
-        <span class="status-badge avail">Available · Free &amp; Open Source</span>
-        <h3>Garuda Engine</h3>
-        <p>Apache-2.0 CLI, 60-tool MCP server, P5 contract scan, P6 overview, P7 runtime reconcile, and local 10-surface dashboard. Free forever.</p>
-      </div>
-      <div class="avail-card">
-        <span class="status-badge early">Early Access · Design Partners</span>
-        <h3>Garuda Teams</h3>
-        <p>Commercial control plane: GitHub App PR Change Briefs, paid multi-repo org graph, manager alerts, compliance exports, and Ed25519 licensing.</p>
-      </div>
-      <div class="avail-card">
-        <span class="status-badge dev">In Development · Private</span>
-        <h3>Garuda Harness</h3>
-        <p>Commercial execution plane: leased multi-role agent orchestration, monotonic repair loops, and cross-agent RunManifest handoffs.</p>
-      </div>
-    </div>
-
-        <div class="repro-strip reveal" style="margin-bottom:24px;">
-      <strong>Reporting &amp; Exports:</strong> Free open-source users get the <strong>Detailed Summary PDF</strong> locally. Paid <strong>Garuda Teams &amp; Harness</strong> plans unlock <strong>Cloud Intelligence</strong>, per-panel downloads across every dashboard view, and fine-grained reports (Commit History, Evidence &amp; Merkle Receipts, Cloud Impact, Compliance Packs) filtered by <strong>Date Range, Author, Co-Author, Reviewer, Service, and Function</strong>.
-    </div>
-
-    <div class="start-grid reveal reveal-d1">
-      <div class="panel-card">
-        <h3>1. Try the instant demo</h3>
-        <p>Runs on a sample payments service with three planted violations. Lists exact file, line, and fix. Requires Node 18+, no database.</p>
-        <pre class="term-box"><button class="copy-btn" type="button">Copy</button>npx garuda-guard demo</pre>
-
-        <h3 style="margin-top:26px;">2. Check your own repository</h3>
-        <pre class="term-box"><button class="copy-btn" type="button">Copy</button>garuda init . --wizard      <span class="dim"># five short questions</span>
-garuda rulebook generate    <span class="dim"># drafts rules for you to approve</span>
-garuda check . --diff HEAD  <span class="dim"># checks what you just changed</span>
-garuda pr-brief --diff main...HEAD <span class="dim"># impacted services, entrypoints &amp; owners</span></pre>
       </div>
 
-      <div class="panel-card">
-        <h3>Install full engine + Dashboard</h3>
-        <p><a href="https://github.com/myshra777-ai/garuda/releases/tag/v2.0.0-rc.1">Garuda Engine v2.0.0-rc.1</a> is available as an opt-in prerelease. The commands below install the stable version. See the <a href="https://github.com/myshra777-ai/garuda/tree/e60f40fc7271d09e808ed6b6eb5d4c2f09ef5c44/docs/benchmarks/phase-eight-engine">verified benchmark evidence</a>.</p>
-        <p>Starts the local database, 60-tool MCP server (stdio &amp; HTTP/OAuth 2.1), PDF report generator, and 10-surface dashboard at <code>localhost:8080</code>.</p>
-        <div class="os-tabs" role="tablist" aria-label="Operating system">
-          <button type="button" role="tab" aria-selected="true" data-os="unix">macOS &amp; Linux</button>
-          <button type="button" role="tab" aria-selected="false" data-os="win">Windows PowerShell</button>
+      <div class="portable-strip card reveal">
+        <div>
+          <strong>Models are replaceable. Engineering context should not disappear with them.</strong>
+          <p>Keep the system map, rules and evidence independent of whichever model happens to implement the next change.</p>
         </div>
-        <pre class="term-box" data-os-panel="unix"><button class="copy-btn" type="button">Copy</button>curl -fsSL https://raw.githubusercontent.com/myshra777-ai/garuda/main/install.sh | bash</pre>
-        <pre class="term-box" data-os-panel="win" hidden><button class="copy-btn" type="button">Copy</button>Set-ExecutionPolicy Bypass -Scope Process -Force; irm https://raw.githubusercontent.com/myshra777-ai/garuda/main/install.ps1 | iex</pre>
-
-        <h3 style="margin-top:24px;">Connect your AI assistant</h3>
-        <ul class="assist-list">
-          <li><b>Claude Code:</b> <code>/plugin marketplace add myshra777-ai/garuda</code></li>
-          <li><b>Codex:</b> <code>codex plugin marketplace add myshra777-ai/garuda</code></li>
-          <li><b>Cursor &amp; Claude Desktop:</b> <code>garuda init</code> configures them automatically</li>
-          <li><b>Any MCP client (stdio):</b> run <code>garuda-mcp</code> locally</li>
-          <li><b>Connect by URL (HTTP + OAuth 2.1):</b> run <code>garuda-mcp --http</code> at <code>http://127.0.0.1:8096/mcp</code></li>
-        </ul>
+        <a class="btn" href="vision.html">Read the vision →</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="section" id="dashboard">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Dashboard explorer</span>
+          <h2>Your software, <span class="serif">as a system instead of a folder tree.</span></h2>
+        </div>
+        <p class="section-lead">The homepage now speaks the same visual language as Garuda itself: graph relationships, impact, policy state and inspectable evidence.</p>
+      </div>
+
+      <div class="dashboard card reveal">
+        <div class="dashboard-top">
+          <div class="dashboard-title"><img src="img/mark.png" alt=""> garuda / workspace / go-validation-10</div>
+          <span class="status allow">CONNECTED</span>
+        </div>
+        <div class="dashboard-layout">
+          <aside class="dashboard-side" aria-label="Dashboard navigation">
+            <a class="active" href="#dashboard">Overview</a>
+            <a href="demo.html">Graph</a>
+            <a href="demo.html">Impact</a>
+            <a href="demo.html">Policies</a>
+            <a href="benchmarks.html">Evidence</a>
+            <a href="platform.html">Agents</a>
+            <a href="platform.html">Cloud</a>
+          </aside>
+          <div class="dashboard-main">
+            <div class="dash-tabs" aria-label="Dashboard view">
+              <button type="button" data-dash="overview" aria-pressed="true">Overview</button>
+              <button type="button" data-dash="graph" aria-pressed="false">Graph</button>
+              <button type="button" data-dash="impact" aria-pressed="false">Impact</button>
+              <button type="button" data-dash="policies" aria-pressed="false">Policies</button>
+              <button type="button" data-dash="evidence" aria-pressed="false">Evidence</button>
+            </div>
+            <div class="dash-panel" id="dash-panel"></div>
+          </div>
+        </div>
+      </div>
+      <p class="small muted reveal" style="margin-top:12px">Dashboard values above use published/local validation snapshots and illustrative change-state examples. Open the research ledger for benchmark scope and evidence boundaries.</p>
+    </div>
+  </section>
+
+  <section class="section" id="difference">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Where Garuda fits</span>
+          <h2>Not another AI reviewer. <span class="serif">A system around the change.</span></h2>
+        </div>
+        <p class="section-lead">Linters, static analysis and AI reviewers remain useful. Garuda is designed to add system relationships, team-approved rules, ownership and durable evidence around the work they already do.</p>
+      </div>
+
+      <div class="compare-grid reveal">
+        <article class="compare-card card">
+          <span class="status info">STATIC ANALYSIS</span>
+          <h3>Excellent at declared patterns.</h3>
+          <p>Deterministic analyzers can catch known code patterns and constraints quickly when rules are configured.</p>
+          <ul>
+            <li>Repeatable checks</li>
+            <li>Strong language / rule-specific analysis</li>
+            <li>Usually configured at code or repository scope</li>
+          </ul>
+        </article>
+        <article class="compare-card card">
+          <span class="status review">AI REVIEWERS</span>
+          <h3>Excellent at flexible reasoning.</h3>
+          <p>Model-based review can explain unfamiliar code, spot nuanced issues and propose repairs using supplied context.</p>
+          <ul>
+            <li>Natural-language reasoning</li>
+            <li>Flexible repair suggestions</li>
+            <li>Output can vary with model and context</li>
+          </ul>
+        </article>
+        <article class="compare-card card featured">
+          <span class="status allow">GARUDA</span>
+          <h3>System state + rules + evidence.</h3>
+          <p>Garuda builds structured context around change so humans and agents can inspect impact and apply approved constraints consistently.</p>
+          <ul>
+            <li>Relationship and ownership context</li>
+            <li>Deterministic policy gates where supported</li>
+            <li>Evidence tied to revisions and decisions</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="evidence">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Evidence, not a leaderboard</span>
+          <h2>We set Garuda up to fail. <span class="serif">Then keep the receipts.</span></h2>
+        </div>
+        <p class="section-lead">The research ledger preserves failed experiments, repairs and repeated measurements. Results are scoped to the stated corpus and methodology, not presented as universal certification.</p>
+      </div>
+
+      <div class="evidence-grid reveal">
+        <div class="metric-grid">
+          <article class="metric-card card"><strong>13.4M</strong><span>reported lines of code in the frozen corpus</span></article>
+          <article class="metric-card card"><strong>12</strong><span>frozen repositories in the published corpus</span></article>
+          <article class="metric-card card"><strong>130/130</strong><span>selected labelled rule matches in the reported run</span></article>
+          <article class="metric-card card"><strong>1,014,304</strong><span>Run 4 indexed relationships</span></article>
+        </div>
+
+        <article class="method-card card">
+          <div>
+            <span class="status info">RESEARCH LOOP</span>
+            <h3>Build → test → expose the gap → repair → repeat.</h3>
+            <p>Garuda's public story includes defects and limitations because the useful metric is not whether a prototype ever failed. It is whether the failure became reproducible evidence and a regression test.</p>
+            <div class="loop" aria-label="Research loop">
+              <span>FREEZE</span><span>RUN</span><span>BREAK</span><span>FIX</span><span>RE-RUN</span><span>PUBLISH</span>
+            </div>
+          </div>
+          <div>
+            <a class="btn primary" href="benchmarks.html">Explore the research ledger →</a>
+            <div class="evidence-note">Current benchmark page also tracks candidate results such as 36/36 repeated AGY-2 builds. Read the scope before comparing numbers across phases.</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="products">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">The Garuda platform</span>
+          <h2>Start with the Engine. <span class="serif">Add organizational control when you need it.</span></h2>
+        </div>
+        <p class="section-lead">Keep what ships separate from what is still being validated. The homepage gives the decision; the platform, roadmap and trust pages hold the depth.</p>
+      </div>
+
+      <div class="product-grid reveal">
+        <article class="product-card card">
+          <span class="status allow">FREE · OPEN SOURCE</span>
+          <h3>Garuda Engine</h3>
+          <p>Local software intelligence and change verification for developers and pilots.</p>
+          <ul>
+            <li>Deterministic software graph</li>
+            <li>Impact and blast-radius analysis</li>
+            <li>Talon pre/post-edit checks</li>
+            <li>Policy engine and local dashboard</li>
+            <li>MCP and evidence receipts</li>
+          </ul>
+          <a class="btn primary" data-engine href="https://github.com/myshra777-ai/garuda">Install Engine →</a>
+        </article>
+
+        <article class="product-card card">
+          <span class="status info">EARLY ACCESS</span>
+          <h3>Garuda Teams</h3>
+          <p>Organizational governance around pull requests, ownership, policies and change evidence.</p>
+          <ul>
+            <li>PR Change Briefs</li>
+            <li>CODEOWNERS-aware routing</li>
+            <li>Central policy management</li>
+            <li>Change evidence and approvals</li>
+            <li>Hosted organizational views</li>
+          </ul>
+          <a class="btn" href="pilots.html">Join early access →</a>
+        </article>
+
+        <article class="product-card card">
+          <span class="status review">IN DEVELOPMENT</span>
+          <h3>Garuda Harness</h3>
+          <p>Governed agent execution with bounded roles, journals, handoffs and replayable work.</p>
+          <ul>
+            <li>Role-separated agent execution</li>
+            <li>Budgets and change boundaries</li>
+            <li>JSONL execution journal</li>
+            <li>Checkpoint / handoff state</li>
+            <li>Offline replay and freshness checks</li>
+          </ul>
+          <a class="btn" href="roadmap.html">Follow the roadmap →</a>
+        </article>
+      </div>
+
+      <div class="portable-strip card reveal">
+        <div>
+          <strong>Cloud Intelligence is being validated as a paid capability.</strong>
+          <p>Code-to-cloud analysis is intentionally separated from shipped Engine claims while AWS coverage and acceptance evidence continue to mature.</p>
+        </div>
+        <a class="btn" href="platform.html">Explore the platform →</a>
+      </div>
 
 <!-- FAQ -->
 
@@ -2050,442 +1871,55 @@ garuda pr-brief --diff main...HEAD <span class="dim"># impacted services, entryp
   </div>
 </section>
 
-<!-- CLOSING CTA -->
-<div class="closing" id="talk">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="sec-kicker"><span>●</span><span>Live 30-Minute Session</span></div>
-      <h2>See it on your own code.</h2>
-      <p>Book a 30-minute demo. Bring one repository and one design document, and we'll show you which rules your recent changes touched—and which high-blast-radius symbols are unprotected.</p>
-      <div class="reach-row">
-        <span class="reach-mail">contact@getgaruda.in</span>
-        <button class="btn ghost sm" id="copy-mail" type="button">Copy address</button>
+  <section class="final">
+    <div class="wrap reveal">
+      <span class="eyebrow">See it on your own code</span>
+      <h2>Give Garuda one repository and one recent change.</h2>
+      <p>Inspect what the change touches, which owners and rules become relevant, what Garuda can establish from the available evidence, and where the analysis stops.</p>
+      <div class="final-actions">
+        <a class="btn" data-book href="mailto:contact@getgaruda.in?subject=Garuda%20demo">Book a demo</a>
+        <a class="btn ghost" data-engine href="https://github.com/myshra777-ai/garuda">Run Garuda Engine locally →</a>
+        <a class="btn ghost" href="demo.html">Use the fictional control room</a>
       </div>
-      <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">Product help: support@getgaruda.in</p>
     </div>
-    <div class="ctas reveal reveal-d1">
-      <a class="btn primary js-call" href="mailto:contact@getgaruda.in?subject=Book%20a%20Garuda%20demo">Book a demo</a>
-      <a class="btn ghost" id="ask-btn" href="https://www.linkedin.com/in/rohit-mishra-73714016b/" target="_blank" rel="noopener">Ask on LinkedIn</a>
-    </div>
-  </div>
-</div>
-
+  </section>
 </main>
 
-<footer>
+<footer class="footer">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="brand-mark-wrap" style="width:24px;height:24px;"><img src="img/mark.png" alt="" width="16" height="12"></span><span>Garuda</span></a>
-    <a href="https://github.com/myshra777-ai/garuda" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://github.com/myshra777-ai/garuda/blob/main/QUICKSTART.md" target="_blank" rel="noopener">Quickstart</a>
-    <a href="https://github.com/myshra777-ai/garuda/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a>
-    <a href="https://www.linkedin.com/in/rohit-mishra-73714016b/" target="_blank" rel="noopener">LinkedIn</a>
-    <span class="sp"></span>
-    <span>&copy; 2026 Garuda &middot; Open source under Apache-2.0</span>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><img src="img/mark.png" alt=""><span>GARUDA</span></a>
+        <p>Engineering intelligence and change control for teams building software with AI.</p>
+      </div>
+      <div>
+        <h3>Product</h3>
+        <a href="platform.html">Platform</a>
+        <a href="demo.html">Interactive demo</a>
+        <a href="use-cases.html">Use cases</a>
+        <a href="pilots.html">Early access</a>
+      </div>
+      <div>
+        <h3>Evidence</h3>
+        <a href="benchmarks.html">Research ledger</a>
+        <a href="trust.html">Trust &amp; limitations</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="https://github.com/myshra777-ai/garuda" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+      <div>
+        <h3>Direction</h3>
+        <a href="vision.html">Vision</a>
+        <a href="mailto:contact@getgaruda.in">Contact</a>
+        <a href="mailto:support@getgaruda.in">Support</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Garuda. Engine licensed Apache-2.0.</span>
+      <span>Built to make software change legible, inspectable and portable.</span>
+    </div>
   </div>
 </footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-(function() {
-  var CALL_URL = '';
-  var WHATSAPP = '';
-  var MAIL = 'contact@getgaruda.in';
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* Toast */
-  var toastEl = document.getElementById('toast');
-  var toastTimer = null;
-  function showToast(msg) {
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function() { toastEl.classList.remove('show'); }, 2200);
-  }
-
-  /* Safe clipboard copy */
-  function copyText(text, btn, defaultLabel) {
-    function ok() {
-      if (btn) {
-        btn.textContent = 'Copied';
-        btn.classList.add('done');
-        setTimeout(function() { btn.textContent = defaultLabel; btn.classList.remove('done'); }, 1600);
-      }
-      showToast('Copied to clipboard');
-    }
-    function fallback() {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); ok(); } catch (e) {}
-      document.body.removeChild(ta);
-    }
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(ok, fallback);
-      } else { fallback(); }
-    } catch (e) { fallback(); }
-  }
-
-  /* Theme toggle (Obsidian Dark default / Warm Paper Light) */
-  var themeBtn = document.getElementById('theme-toggle');
-  function applyTheme(t) {
-    document.documentElement.setAttribute('data-theme', t);
-    if (themeBtn) themeBtn.textContent = t === 'dark' ? '☀' : '☾';
-    try { localStorage.setItem('garuda_site_theme', t); } catch (e) {}
-  }
-  try {
-    var savedTheme = localStorage.getItem('garuda_site_theme');
-    if (savedTheme === 'light' || savedTheme === 'dark') applyTheme(savedTheme);
-  } catch (e) {}
-  if (themeBtn) {
-    themeBtn.addEventListener('click', function() {
-      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
-      showToast('Switched to ' + (next === 'dark' ? 'Obsidian Dark' : 'Warm Paper Light'));
-    });
-  }
-
-  /* Mobile drawer */
-  var mobToggle = document.getElementById('mobile-toggle');
-  var mobDrawer = document.getElementById('mobile-drawer');
-  if (mobToggle && mobDrawer) {
-    mobToggle.addEventListener('click', function() { mobDrawer.classList.toggle('open'); });
-    mobDrawer.querySelectorAll('a').forEach(function(a) {
-      a.addEventListener('click', function() { mobDrawer.classList.remove('open'); });
-    });
-  }
-
-  /* Scroll progress bar */
-  var progressBar = document.getElementById('scroll-progress');
-  window.addEventListener('scroll', function() {
-    if (!progressBar) return;
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    progressBar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
-  }, { passive: true });
-
-  /* Scroll reveal & number counters */
-  function animateCounter(el) {
-    var target = Number(el.getAttribute('data-target') || '0');
-    if (!target || el.dataset.counted) return;
-    el.dataset.counted = '1';
-    var prefix = el.getAttribute('data-prefix') || '';
-    var suffix = el.getAttribute('data-suffix') || '';
-    if (reduce) { el.textContent = prefix + target.toLocaleString() + suffix; return; }
-    var start = performance.now();
-    var dur = 1100;
-    function frame(now) {
-      var p = Math.min(1, (now - start) / dur);
-      var eased = 1 - Math.pow(1 - p, 4);
-      el.textContent = prefix + Math.round(target * eased).toLocaleString() + suffix;
-      if (p < 1) requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  }
-
-  if ('IntersectionObserver' in window) {
-    var revObs = new IntersectionObserver(function(entries) {
-      entries.forEach(function(e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          e.target.querySelectorAll('.js-counter').forEach(animateCounter);
-          revObs.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(function(el) { revObs.observe(el); });
-  } else {
-    document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('in'); });
-  }
-
-  /* Hero ambient AST constellation canvas */
-  var canvas = document.getElementById('hero-canvas');
-  if (canvas && !reduce) {
-    var ctx = canvas.getContext('2d');
-    var nodes = [];
-    var mouse = { x: -999, y: -999 };
-    var rafId = null;
-
-    function resizeCanvas() {
-      var rect = canvas.parentElement.getBoundingClientRect();
-      canvas.width = Math.max(300, rect.width);
-      canvas.height = Math.max(300, rect.height);
-      var count = Math.min(48, Math.max(22, Math.floor(canvas.width / 28)));
-      nodes = [];
-      for (var i = 0; i < count; i++) {
-        nodes.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: (Math.random() - 0.5) * 0.35,
-          r: Math.random() * 1.8 + 1.1
-        });
-      }
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-    canvas.parentElement.addEventListener('mousemove', function(e) {
-      var rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-    });
-    canvas.parentElement.addEventListener('mouseleave', function() { mouse.x = -999; mouse.y = -999; });
-
-    function drawGraph() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (var i = 0; i < nodes.length; i++) {
-        var a = nodes[i];
-        a.x += a.vx; a.y += a.vy;
-        if (a.x < 0 || a.x > canvas.width) a.vx *= -1;
-        if (a.y < 0 || a.y > canvas.height) a.vy *= -1;
-        for (var j = i + 1; j < nodes.length; j++) {
-          var b = nodes[j];
-          var dx = a.x - b.x, dy = a.y - b.y;
-          var dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 145) {
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-            var rgb = isDark ? '243, 244, 240' : '25, 27, 25';
-            ctx.strokeStyle = 'rgba(' + rgb + ', ' + ((1 - dist / 145) * (isDark ? 0.08 : 0.07)).toFixed(3) + ')';
-            ctx.lineWidth = 0.85;
-            ctx.stroke();
-          }
-        }
-        var mdx = a.x - mouse.x, mdy = a.y - mouse.y;
-        var mdist = Math.sqrt(mdx * mdx + mdy * mdy);
-        if (mdist < 180) {
-          var isDarkM = document.documentElement.getAttribute('data-theme') === 'dark';
-          var rgbM = isDarkM ? '243, 244, 240' : '25, 27, 25';
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = 'rgba(' + rgbM + ', ' + ((1 - mdist / 180) * 0.16).toFixed(3) + ')';
-          ctx.lineWidth = 0.9;
-          ctx.stroke();
-        }
-        var isDarkN = document.documentElement.getAttribute('data-theme') === 'dark';
-        var rgbN = isDarkN ? '243, 244, 240' : '25, 27, 25';
-        ctx.beginPath();
-        ctx.arc(a.x, a.y, a.r * 0.85, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(' + rgbN + ', ' + (i % 5 === 0 ? '0.26' : '0.14') + ')';
-        ctx.fill();
-      }
-      rafId = requestAnimationFrame(drawGraph);
-    }
-    drawGraph();
-  }
-
-  /* Hero 4-Step Trace Instrument */
-  var trace = document.getElementById('trace');
-  var vText = document.getElementById('verdict-text');
-  var tracePauseBtn = document.getElementById('trace-pause-btn');
-  var traceLabels = { 1: 'CONTEXT', 2: 'BLOCK', 3: 'ALLOW', 4: 'SEALED' };
-  var stepBtns = trace ? trace.querySelectorAll('.trace-steps button') : [];
-  var curStep = 1, traceTimer = null, tracePlaying = !reduce;
-
-  function showTraceStep(n) {
-    curStep = n;
-    if (!trace) return;
-    trace.setAttribute('data-step', String(n));
-    if (vText) vText.textContent = traceLabels[n];
-    stepBtns.forEach(function(b) {
-      if (b.getAttribute('data-go') === String(n)) b.setAttribute('aria-current', 'step');
-      else b.removeAttribute('aria-current');
-    });
-  }
-  function startTrace() {
-    clearInterval(traceTimer);
-    if (tracePlaying) traceTimer = setInterval(function() { showTraceStep((curStep % 4) + 1); }, 2800);
-  }
-  stepBtns.forEach(function(b) {
-    b.addEventListener('click', function() {
-      tracePlaying = false;
-      clearInterval(traceTimer);
-      if (tracePauseBtn) tracePauseBtn.textContent = 'Play';
-      showTraceStep(Number(b.getAttribute('data-go')));
-    });
-  });
-  if (tracePauseBtn) {
-    tracePauseBtn.addEventListener('click', function() {
-      tracePlaying = !tracePlaying;
-      tracePauseBtn.textContent = tracePlaying ? 'Pause' : 'Play';
-      if (tracePlaying) startTrace(); else clearInterval(traceTimer);
-    });
-  }
-  if (reduce) { showTraceStep(4); if (tracePauseBtn) tracePauseBtn.textContent = 'Play'; }
-  else { showTraceStep(1); startTrace(); }
-
-  /* Cinematic Video Walkthrough & Chapter Sync */
-  var video = document.getElementById('walkthrough-video');
-  var stage = document.getElementById('video-stage');
-  var overlay = document.getElementById('video-overlay');
-  var playBtn = document.getElementById('vid-play-btn');
-  var muteBtn = document.getElementById('vid-mute-btn');
-  var fsBtn = document.getElementById('vid-fs-btn');
-  var scrubber = document.getElementById('vid-scrubber');
-  var scrubberFill = document.getElementById('vid-scrubber-fill');
-  var timeEl = document.getElementById('vid-time');
-  var chapterBtns = document.querySelectorAll('#video-chapters .chapter-btn');
-  var heroWatchBtn = document.getElementById('hero-watch-btn');
-
-  function fmtTime(sec) {
-    sec = Math.max(0, Math.floor(sec || 0));
-    var m = Math.floor(sec / 60), s = sec % 60;
-    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
-  }
-  function syncVideoUI() {
-    if (!video) return;
-    var playing = !video.paused && !video.ended;
-    if (overlay) overlay.classList.toggle('hidden', playing);
-    if (playBtn) playBtn.textContent = playing ? '❚❚ Pause' : '▶ Play';
-    if (muteBtn) muteBtn.textContent = video.muted ? '🔇 Muted' : '🔊 Audio';
-    var dur = video.duration || 49;
-    var cur = video.currentTime || 0;
-    if (scrubberFill) scrubberFill.style.width = Math.min(100, (cur / dur) * 100) + '%';
-    if (scrubber) scrubber.setAttribute('aria-valuenow', String(Math.floor(cur)));
-    if (timeEl) timeEl.textContent = fmtTime(cur) + ' / ' + fmtTime(dur);
-
-    chapterBtns.forEach(function(btn) {
-      var s = Number(btn.getAttribute('data-start'));
-      var e = Number(btn.getAttribute('data-end'));
-      btn.classList.toggle('active', cur >= s && cur < e);
-    });
-  }
-  function toggleVideoPlay() {
-    if (!video) return;
-    if (video.paused || video.ended) {
-      video.play().catch(function() { video.muted = true; video.play().catch(function(){}); });
-    } else {
-      video.pause();
-    }
-  }
-  if (stage) stage.addEventListener('click', toggleVideoPlay);
-  if (playBtn) playBtn.addEventListener('click', toggleVideoPlay);
-  if (muteBtn && video) {
-    muteBtn.addEventListener('click', function() { video.muted = !video.muted; syncVideoUI(); });
-  }
-  if (fsBtn && video) {
-    fsBtn.addEventListener('click', function() {
-      var target = document.querySelector('.cinema-frame') || video;
-      if (target.requestFullscreen) target.requestFullscreen();
-      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
-    });
-  }
-  if (scrubber && video) {
-    scrubber.addEventListener('click', function(e) {
-      var rect = scrubber.getBoundingClientRect();
-      var ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      video.currentTime = ratio * (video.duration || 49);
-      syncVideoUI();
-    });
-  }
-  chapterBtns.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      if (!video) return;
-      video.currentTime = Number(btn.getAttribute('data-start'));
-      video.play().catch(function() { video.muted = true; video.play().catch(function(){}); });
-      syncVideoUI();
-    });
-  });
-  if (heroWatchBtn && video) {
-    heroWatchBtn.addEventListener('click', function() {
-      setTimeout(function() {
-        video.play().catch(function() { video.muted = true; video.play().catch(function(){}); });
-      }, 450);
-    });
-  }
-  if (video) {
-    video.addEventListener('timeupdate', syncVideoUI);
-    video.addEventListener('play', syncVideoUI);
-    video.addEventListener('pause', syncVideoUI);
-    video.addEventListener('ended', syncVideoUI);
-    video.addEventListener('loadedmetadata', syncVideoUI);
-  }
-
-  /* Interactive Diff & Verdict Simulator */
-  var simBtnBlock = document.getElementById('sim-btn-block');
-  var simBtnAllow = document.getElementById('sim-btn-allow');
-  var simDiffStatus = document.getElementById('sim-diff-status');
-  var simDiffCode = document.getElementById('sim-diff-code');
-  var vBlock = document.getElementById('sim-vcard-block');
-  var vAllow = document.getElementById('sim-vcard-allow');
-  var vSeal = document.getElementById('sim-vcard-seal');
-
-  function setSimMode(mode) {
-    var isBlock = mode === 'block';
-    if (simBtnBlock) { simBtnBlock.classList.toggle('active', isBlock); simBtnBlock.setAttribute('aria-selected', String(isBlock)); }
-    if (simBtnAllow) { simBtnAllow.classList.toggle('active', !isBlock); simBtnAllow.setAttribute('aria-selected', String(!isBlock)); }
-    if (vBlock) vBlock.classList.toggle('highlight-block', isBlock);
-    if (vAllow) vAllow.classList.toggle('highlight-allow', !isBlock);
-    if (vSeal) vSeal.classList.toggle('highlight-allow', !isBlock);
-    if (simDiffStatus) {
-      simDiffStatus.textContent = isBlock ? 'proposed edit · violates payment-no-direct-db' : 'repaired edit · 0 net-new violations · RFC 6962 sealed';
-      simDiffStatus.style.color = isBlock ? '#FCA5A5' : '#86EFAC';
-    }
-    if (simDiffCode) {
-      if (isBlock) {
-        simDiffCode.innerHTML =
-          '<span class="c">func (h *Handler) Charge(ctx context.Context, req Request) error {</span>\n' +
-          '<span class="del">-   return h.repo.RecordCharge(ctx, req)</span>\n' +
-          '<span class="add">+   _, err := h.db.ExecContext(ctx, insertCharge, req.ID, req.Amount)</span>\n' +
-          '<span class="add">+   return err</span>\n' +
-          '<span class="c">}</span>';
-      } else {
-        simDiffCode.innerHTML =
-          '<span class="c">func (h *Handler) Charge(ctx context.Context, req Request) error {</span>\n' +
-          '<span class="del">-   _, err := h.db.ExecContext(ctx, insertCharge, req.ID, req.Amount)</span>\n' +
-          '<span class="add">+   return h.repo.RecordCharge(ctx, req) // verified via PaymentRepository</span>\n' +
-          '<span class="c">}</span>';
-      }
-    }
-  }
-  if (simBtnBlock) simBtnBlock.addEventListener('click', function() { setSimMode('block'); });
-  if (simBtnAllow) simBtnAllow.addEventListener('click', function() { setSimMode('allow'); });
-
-  /* OS Install Tabs */
-  var osTabs = document.querySelectorAll('.os-tabs button');
-  osTabs.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var os = btn.getAttribute('data-os');
-      osTabs.forEach(function(b) { b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); });
-      document.querySelectorAll('[data-os-panel]').forEach(function(p) {
-        p.hidden = p.getAttribute('data-os-panel') !== os;
-      });
-    });
-  });
-
-  /* Copy Buttons */
-  document.querySelectorAll('.term-box .copy-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var clone = btn.parentNode.cloneNode(true);
-      clone.querySelectorAll('.copy-btn, .dim').forEach(function(n) { n.remove(); });
-      copyText(clone.textContent.replace(/[ \t]+$/gm, '').trim(), btn, 'Copy');
-    });
-  });
-
-  /* Booking & Email Copy */
-  var demoMail = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Book a Garuda demo') + '&body=' + encodeURIComponent('Hi, I would like a 30-minute demo.\n\nCompany:\nWhat we build:\nGood times:\n');
-  document.querySelectorAll('.js-call').forEach(function(a) {
-    if (CALL_URL) { a.href = CALL_URL; a.target = '_blank'; a.rel = 'noopener'; }
-    else if (!a.getAttribute('href') || a.getAttribute('href') === '#talk') { a.href = demoMail; }
-  });
-  var askBtn = document.getElementById('ask-btn');
-  if (WHATSAPP && askBtn) {
-    askBtn.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Hi, I have a question about Garuda: ');
-    askBtn.textContent = 'Ask on WhatsApp';
-  }
-  var copyMailBtn = document.getElementById('copy-mail');
-  if (copyMailBtn) {
-    copyMailBtn.addEventListener('click', function() { copyText(MAIL, copyMailBtn, 'Copy address'); });
-  }
-})();
-</script>
+<script src="home.js"></script>
 </body>
 </html>
