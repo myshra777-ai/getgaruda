@@ -19,7 +19,13 @@
 <p class="lead">Read what actually shipped. Source merges and candidate test results belong in the journal until they are tied to a published build.</p>
 <p><a class="btn" href="releases.xml">Subscribe to release notes via RSS</a></p>
 <div class="grid">
-<article class="card" id="v1-9-16"><p class="tag">STABLE</p><h2>Engine v1.9.16</h2><p>The stable Engine release at the time of this archive’s first issue. The tagged release is the source for downloads, changes and install instructions; later main-branch patches are not part of this binary.</p><p><a href="https://github.com/myshra777-ai/garuda/releases/tag/v1.9.16">Official release and downloads</a></p></article>
+<article class="card" id="v2-0-0">
+<p class="tag">STABLE · 14 DECEMBER 2026</p><h2>Engine v2.0.0</h2>
+<p>Engine v2.0.0 was published on 14 December from <code>048e1e6</code>. It adds JavaScript analysis (including CommonJS and TypeScript projects using <code>allowJs</code>), improves offline Go dependency resolution, and gives each workspace its own policy registry. Language support does not imply one complete graph across every language in a repository. Teams and Harness are separate products.</p>
+<p><strong>Upgrading from v1.9.16:</strong> Back up PostgreSQL and retain the old binaries before applying migrations 106–111. For rollback, restore the pre-migration backup and use the old binaries. Running v1.9.16 on an already-migrated database was not tested.</p>
+<p><a href="https://github.com/myshra777-ai/garuda/releases/tag/v2.0.0">Official release and downloads</a> · <a href="https://github.com/myshra777-ai/garuda/compare/v1.9.16...v2.0.0">Compare v1.9.16 to v2.0.0</a> · <a href="tests.html#engine-v2-public-archive">Archive test evidence</a></p>
+</article>
+<article class="card" id="v1-9-16"><p class="tag">PREVIOUS STABLE</p><h2>Engine v1.9.16</h2><p>The stable Engine release at the time of this archive’s first issue. The tagged release is the source for downloads, changes and install instructions; later main-branch patches are not part of this binary.</p><p><a href="https://github.com/myshra777-ai/garuda/releases/tag/v1.9.16">Official release and downloads</a></p></article>
 <article class="card" id="v2-0-0-rc-1"><p class="tag">PRE-RELEASE · OPT IN</p><h2>Engine v2.0.0-rc.1</h2><p>A public release candidate, not the stable 2.0 release. Use the pinned tag and its checksums to identify downloaded artifacts; this is distinct from subsequent work on main.</p><p><a href="https://github.com/myshra777-ai/garuda/releases/tag/v2.0.0-rc.1">Official release candidate and downloads</a></p></article>
 </div><p><a href="https://github.com/myshra777-ai/garuda/releases/latest">Check the current stable release at GitHub</a> · <a href="https://github.com/myshra777-ai/garuda/releases">See all published tags</a> · <a href="index.html">Engineering Journal</a></p>
 </main>
